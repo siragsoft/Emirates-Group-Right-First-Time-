@@ -147,7 +147,7 @@ Provide a concise, highly direct answer with exact numbers and case details when
           `• **Recommended Action:** ${matchedRequest.riskPrediction?.recommendedAction || 'Normal screening processing'}\n` +
           (matchedRequest.status === 'Returned to Manager'
             ? `⚠️ Note: This request was returned due to a grade discrepancy. Please adjust the target position or change the request type to Promotion.`
-            : `Processing is proceeding under SLA with Please review the case status and validation evidence before taking action.`),
+            : `Please review the case status and validation evidence before taking action.`),
         language: 'en',
         relatedCaseId: matchedRequest.id,
         actionLinks: [
@@ -171,7 +171,7 @@ Provide a concise, highly direct answer with exact numbers and case details when
           `3. **الترقية (Promotion):** يجب أن تكون الدرجة المستهدفة أعلى من الدرجة الحالية (Target Grade > Current Grade).\n` +
           `4. **موافقة الميزانية (Budget Approval):** إلزامية لطلبات "منصب جديد" و"الترقية".\n` +
           `5. **معرّف الموظف (Employee ID):** إلزامي ويبدأ بـ (EK-XXXXX).\n\n` +
-          `الالتزام بهذه القواعد قبل الإرسال يوفر 3.5 أيام عمل ويضمن نسبة 100% "صحيح من المرة الأولى" (Right First Time).`,
+          `تهدف هذه القواعد إلى تقليل إعادة العمل؛ ويجب قياس أثرها الفعلي مقابل خط أساس متفق عليه في تجربة محدودة.`,
         language: 'ar'
       };
     } else {
