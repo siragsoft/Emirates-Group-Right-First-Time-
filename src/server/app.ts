@@ -488,6 +488,85 @@ export function createExpressApp() {
     res.json(rules);
   });
 
+  // Explainable case decision brief: deterministic checks + human reviewer checklist.
+  app.get('/api/decision-brief/:id', (req, res) => {
+    try {
+      const request = inMemoryRequests.find(item => item.id === req.params.id);
+      if (!request) return res.status(404).json({ error: 'Request not found' });
+
+      const validation = runPreValidation({
+        requestType: request.requestType,
+        businessJustification: request.businessJustification,
+        currentGrade: request.currentGrade,
+        targetGrade: request.targetGrade,
+        hasBudgetApproval: request.hasBudgetApproval,
+        employeeId: request.employeeId,
+        originDepartment: request.department,
+        targetDepartment: request.targetDepartment
+      });
+
+      const evidenceGaps: string[] = [];
+      if (!request.employeeId && ['Lateral Transfer', 'Promotion', 'End of Service'].includes(request.requestType)) evidenceGaps.push('Employee identifier is missing; verify against the authorized HR source.');
+      if ((request.requestType === 'New Position' || request.requestType === 'Promotion') && !request.hasBudgetApproval) evidenceGaps.push('Budget approval evidence is missing.');
+      if (!request.attachments || request.attachments.length === 0) evidenceGaps.push('No supporting documents are attached; confirm the required evidence for this request type.');
+      if (request.businessJustification.trim().length < 60) evidenceGaps.push('Business justification may need more operational context; reviewers should assess substance, not length alone.');
+      if (request.department !== request.targetDepartment) evidenceGaps.push('Cross-department movement: verify releasing and receiving department approvals.');
+      if (request.currentGrade == null && request.requestType !== 'New Position') evidenceGaps.push('Current grade is not recorded; verify from an authoritative HR source.');
+      if (request.targetGrade == null) evidenceGaps.push('Target grade is not recorded; verify the approved position structure.');
+
+      const humanChecklist = [
+        { label: 'Verify employee identity and source-of-truth record', required: ['Lateral Transfer', 'Promotion', 'End of Service'].includes(request.requestType) },
+        { label: 'Confirm the position, grade, and organizational ownership', required: true },
+        { label: 'Verify budget authorization and reference evidence where applicable', required: request.requestType === 'New Position' || request.requestType === 'Promotion' },
+        { label: 'Review supporting documents for authenticity and completeness', required: true },
+        { label: 'Confirm policy exceptions and required delegated approvals', required: true },
+        { label: 'Record the human decision and rationale', required: true }
+      ];
+
+      const auditEvents = inMemoryAuditLog
+        .filter(entry => entry.caseId === request.id || entry.trackingNumber === request.trackingNumber)
+        .map(entry => ({ timestamp: entry.timestamp, actor: entry.actor, actionType: entry.actionType, details: entry.details }));
+
+      res.json({
+        request: {
+          id: request.id, trackingNumber: request.trackingNumber, title: request.title,
+          requestType: request.requestType, status: request.status, department: request.department,
+          targetDepartment: request.targetDepartment, employeeName: request.employeeName,
+          currentGrade: request.currentGrade, targetGrade: request.targetGrade,
+          hasBudgetApproval: request.hasBudgetApproval, attachments: request.attachments,
+          businessJustification: request.businessJustification
+        },
+        validation,
+        risk: request.riskPrediction ? {
+          returnRisk: request.riskPrediction.returnRisk,
+          delayRisk: request.riskPrediction.delayRisk,
+          compositeRiskScore: request.riskPrediction.compositeRiskScore,
+          riskTier: request.riskPrediction.riskTier,
+          recommendedAction: request.riskPrediction.recommendedAction,
+          factors: request.riskPrediction.shapValues.map(item => ({
+            displayName: item.displayName, impact: item.impact,
+            impactType: item.impactType, explanation: item.explanation
+          }))
+        } : null,
+        evidenceGaps,
+        humanChecklist,
+        decisionGate: validation.isValid
+          ? 'Validation checks passed; authorized human review and approval are still mandatory.'
+          : 'Blocking validation issues must be resolved before the case proceeds to human approval.',
+        provenance: {
+          dataClass: 'Synthetic demonstration records; not Emirates operational data.',
+          scoringMethod: 'Deterministic heuristic rules; not a trained or calibrated predictive model.',
+          integrations: 'No live HR, ERP, finance, or identity integration. Handoffs are simulated.',
+          persistence: 'In-memory demo state; not durable or tamper-evident audit storage.'
+        },
+        auditEvents
+      });
+    } catch (error: any) {
+      console.error('Error building decision brief:', error);
+      res.status(500).json({ error: 'Unable to build decision brief' });
+    }
+  });
+
   app.get('/api/health', (req, res) => {
     res.json({
       status: 'healthy',
