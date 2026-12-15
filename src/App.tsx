@@ -5,12 +5,13 @@ import { InFlightTracker } from './components/InFlightTracker.js';
 import { ProcessMiningView } from './components/ProcessMiningView.js';
 import { AuditTrailView } from './components/AuditTrailView.js';
 import { AssistantWidget } from './components/AssistantWidget.js';
+import { DecisionBriefView } from './components/DecisionBriefView.js';
 import { Sparkles, CheckCircle2, ShieldCheck, ArrowRight } from 'lucide-react';
 import { translations } from './utils/i18n.js';
 
 export default function App() {
   const [role, setRole] = useState<'manager' | 'hr'>('manager');
-  const [activeTab, setActiveTab] = useState<'wizard' | 'tracking' | 'mining' | 'audit'>('wizard');
+  const [activeTab, setActiveTab] = useState<'wizard' | 'tracking' | 'mining' | 'audit' | 'decision'>('wizard');
   const [lang, setLang] = useState<'en' | 'ar'>('en');
   const [isAssistantOpen, setIsAssistantOpen] = useState(false);
   const [selectedRequestId, setSelectedRequestId] = useState<string | null>(null);
@@ -92,11 +93,11 @@ export default function App() {
           </div>
 
           <div className="flex items-center gap-3 text-slate-500">
-            <span>{t.dubaiHQ}</span>
+            <span>{lang === 'ar' ? 'بيئة نموذج أولي مستقلة' : 'Independent Prototype Environment'}</span>
             <span className="text-slate-300">·</span>
             <span className="font-mono text-emerald-700 font-semibold flex items-center gap-1">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 inline-block" />
-              {t.erpOnline}
+              {lang === 'ar' ? 'بيانات تجريبية' : 'Synthetic Demo Data'}
             </span>
           </div>
         </div>
@@ -159,9 +160,9 @@ export default function App() {
           <div className="flex items-center gap-4 text-slate-400">
             <span>{lang === 'ar' ? 'بروتوكول صحيح من المرة الأولى (RFT)' : 'Right First Time (RFT) Protocol'}</span>
             <span>·</span>
-            <span>XGBoost & LightGBM SHAP Analytics</span>
+            <span>Deterministic Demo Rules</span>
             <span>·</span>
-            <span>Workday ERP Sync Gateway</span>
+            <span>No Live ERP Integration</span>
           </div>
         </div>
       </footer>
