@@ -148,8 +148,8 @@ export const Header: React.FC<HeaderProps> = ({
                 }`}
                 title={
                   isAr
-                    ? 'وضع عمليات الموارد البشرية: فحص مصنف المخاطر، أوزان SHAP، تعدين الاختناقات، وحوكمة القرارات'
-                    : 'HR Operations / Process Owner Mode: Inspect risk classifier, SHAP, bottleneck mining, and HITL decisions'
+                    ? 'وضع عمليات الموارد البشرية: فحص مؤشرات القواعد الثابتة، اختناقات العمليات، وحوكمة القرار البشري'
+                    : 'HR Operations / Process Owner Mode: Inspect demo rule indicators, process bottlenecks, and human-review decisions'
                 }
               >
                 <ShieldCheck className="w-3.5 h-3.5 text-[#BA9653]" />
