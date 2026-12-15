@@ -96,7 +96,7 @@ export function predictRisk(input: RiskInferenceInput): RiskPrediction {
         value: `+${gradeDelta} Grade Levels`,
         impact: +28,
         impactType: 'increases_risk',
-        explanation: `+28% Risk: Promotion of +${gradeDelta} grades requires Senior VP Group HR & Comp Committee governance.`
+        explanation: `+28% Risk: Promotion of +${gradeDelta} grades may require additional governance review under the policy configured for the pilot.`
       });
     } else if (gradeDelta === 1) {
       rawReturnScore -= 8;
@@ -120,7 +120,7 @@ export function predictRisk(input: RiskInferenceInput): RiskPrediction {
         value: `Target G${targetG} vs Current G${currentG}`,
         impact: +45,
         impactType: 'increases_risk',
-        explanation: '+45% Risk: Lateral transfers with grade mismatch are rejected by HR screening within 48 hours.'
+        explanation: '+45% Risk: Lateral transfers with grade mismatch should be reviewed against the approved policy before routing.'
       });
     }
   }
@@ -197,7 +197,7 @@ export function predictRisk(input: RiskInferenceInput): RiskPrediction {
   const autoExpressLaneEligible = isLateralSameDept && compositeRiskScore < 25;
 
   if (autoExpressLaneEligible) {
-    recommendedAction = 'Fast-Track Auto-Routing: Qualifies for Express Lane 1-day turnaround.';
+    recommendedAction = 'Eligible for Express Lane review recommendation; authorized human review is still required.';
   } else if (riskTier === 'High') {
     if (!input.hasBudgetApproval) {
       recommendedAction = 'Pre-Screening Hold: Secure Finance Headcount clearance before routing to HR Ops.';
