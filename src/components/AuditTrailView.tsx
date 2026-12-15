@@ -82,7 +82,7 @@ export const AuditTrailView: React.FC<AuditTrailViewProps> = ({ lang }) => {
               </span>
               <span className="text-slate-300">·</span>
               <span className="text-xs text-slate-500 font-medium">
-                {isAr ? 'سجل غير قابل للتعديل (Immutable Ledger)' : 'Immutable Ledger'}
+                {isAr ? 'سجل غير قابل للتعديل (In-Memory Demo Activity Log)' : 'In-Memory Demo Activity Log'}
               </span>
             </div>
             <h2 className="text-lg font-bold text-slate-900 mt-0.5">
@@ -90,8 +90,8 @@ export const AuditTrailView: React.FC<AuditTrailViewProps> = ({ lang }) => {
             </h2>
             <p className="text-xs text-slate-500 mt-1 max-w-2xl">
               {isAr
-                ? 'سجل تدقيق زمني مشفر لكل فحص لقواعد ما قبل الإرسال، واستنتاج لتسجيل درجات SHAP، وتجاوز قرارات الحوكمة البشرية.'
-                : 'Cryptographically timestamped audit log of every pre-submission rule check, XGBoost SHAP scoring inference, and Human-in-the-Loop decision override.'}
+                ? 'سجل أنشطة تجريبي لفحوصات التحقق ومؤشرات القواعد الثابتة وقرارات المراجعة البشرية. البيانات مؤقتة داخل الذاكرة وليست محمية ضد التعديل.'
+                : 'Demonstration activity log for validation checks, deterministic heuristic indicators, and recorded human-review actions. Entries are in-memory and are not tamper-evident.'}
             </p>
           </div>
 
@@ -227,7 +227,7 @@ export const AuditTrailView: React.FC<AuditTrailViewProps> = ({ lang }) => {
                     )}
                     {log.metadata.shapSummary && (
                       <span className="px-1.5 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200">
-                        SHAP: {log.metadata.shapSummary}
+                        Rule factors: {log.metadata.shapSummary}
                       </span>
                     )}
                   </div>

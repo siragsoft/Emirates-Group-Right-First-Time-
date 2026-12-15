@@ -45,12 +45,12 @@ export const ShapWaterfall: React.FC<ShapWaterfallProps> = ({
       {/* Top Gauge Summary */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-sm">
         <div className="p-3 rounded-lg border border-slate-200 bg-slate-50/50">
-          <div className="text-xs text-slate-500 font-medium">{isAr ? 'خطر الإرجاع' : 'Return Risk'}</div>
+          <div className="text-xs text-slate-500 font-medium">{isAr ? 'مؤشر خطر الإرجاع' : 'Return Risk Index'}</div>
           <div className="flex items-baseline gap-2 mt-1">
             <span className="text-2xl font-bold font-mono tabular-nums text-slate-900">
-              {returnRisk}%
+              {returnRisk}/100
             </span>
-            <span className="text-[11px] text-slate-500">{isAr ? 'احتمالية الإرجاع للمدير' : 'P(Bounce to Mgr)'}</span>
+            <span className="text-[11px] text-slate-500">{isAr ? 'مؤشر إرشادي من 100' : 'Heuristic index / 100'}</span>
           </div>
           <div className="w-full bg-slate-200 h-1.5 rounded-full mt-2 overflow-hidden">
             <div
@@ -63,12 +63,12 @@ export const ShapWaterfall: React.FC<ShapWaterfallProps> = ({
         </div>
 
         <div className="p-3 rounded-lg border border-slate-200 bg-slate-50/50">
-          <div className="text-xs text-slate-500 font-medium">{isAr ? 'خطر التأخير' : 'Delay Risk'}</div>
+          <div className="text-xs text-slate-500 font-medium">{isAr ? 'مؤشر خطر التأخير' : 'Delay Risk Index'}</div>
           <div className="flex items-baseline gap-2 mt-1">
             <span className="text-2xl font-bold font-mono tabular-nums text-slate-900">
-              {delayRisk}%
+              {delayRisk}/100
             </span>
-            <span className="text-[11px] text-slate-500">{isAr ? 'احتمالية تجاوز SLA' : 'P(SLA Breach)'}</span>
+            <span className="text-[11px] text-slate-500">{isAr ? 'مؤشر إرشادي من 100' : 'Heuristic index / 100'}</span>
           </div>
           <div className="w-full bg-slate-200 h-1.5 rounded-full mt-2 overflow-hidden">
             <div
@@ -89,7 +89,7 @@ export const ShapWaterfall: React.FC<ShapWaterfallProps> = ({
           </div>
           {predictedCycleDays && (
             <p className="text-[11px] text-slate-500 mt-1 font-mono tabular-nums">
-              {isAr ? `دورة متوقعة: ~${predictedCycleDays} أيام` : `Est. cycle: ~${predictedCycleDays} days`}
+              {isAr ? `تقدير تجريبي غير معتمد: ~${predictedCycleDays} أيام` : `Unvalidated demo estimate: ~${predictedCycleDays} days`}
             </p>
           )}
         </div>
@@ -99,13 +99,13 @@ export const ShapWaterfall: React.FC<ShapWaterfallProps> = ({
           <div className="mt-1">
             {autoExpressLaneEligible ? (
               <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
-                <CheckCircle2 className="w-3.5 h-3.5" /> {isAr ? 'مؤهل للمسار السريع' : 'Express Eligible'}
+                <CheckCircle2 className="w-3.5 h-3.5" /> {isAr ? 'مرشح لتوصية المسار السريع — مراجعة بشرية' : 'Express Lane Candidate — Human Review'}
               </span>
             ) : (
               <span className="text-xs font-medium text-slate-600">{isAr ? 'حوكمة قياسية' : 'Standard Governance'}</span>
             )}
           </div>
-          <p className="text-[10px] text-slate-400 mt-1">XGBoost LightGBM v3.4</p>
+          <p className="text-[10px] text-slate-400 mt-1">Deterministic Rule Heuristic · Demo</p>
         </div>
       </div>
 
@@ -122,14 +122,14 @@ export const ShapWaterfall: React.FC<ShapWaterfallProps> = ({
         </div>
       )}
 
-      {/* SHAP Feature Attribution Table / Waterfall */}
+      {/* Deterministic rule contribution table (not SHAP) */}
       <div>
         <div className="flex items-center justify-between mb-2">
           <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500">
-            {isAr ? 'أوزان شجرة SHAP التفسيرية (محددات مؤشر الخطر)' : 'Tree SHAP Feature Attributions (Classifier Weights)'}
+            {isAr ? 'مساهمات القواعد الثابتة التوضيحية (ليست SHAP)' : 'Illustrative Fixed-Rule Contributions (Not SHAP)'}
           </h4>
           <span className="text-[11px] text-slate-400 font-mono">
-            {isAr ? 'معادلات شابلي اللوغاريتمية' : 'Additive Shapley Log-Odds'}
+            {isAr ? 'تعديلات إرشادية ثابتة وليست معاملات نموذج' : 'Fixed heuristic adjustments (not model coefficients)'}
           </span>
         </div>
 
@@ -204,7 +204,7 @@ export const ShapWaterfall: React.FC<ShapWaterfallProps> = ({
                       isIncrease ? 'text-red-600' : 'text-emerald-600'
                     }`}
                   >
-                    {isIncrease ? `+${item.impact}%` : `${item.impact}%`}
+                    {isIncrease ? `+${item.impact} pts` : `${item.impact} pts`}
                   </span>
                 </div>
 

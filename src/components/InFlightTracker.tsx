@@ -192,8 +192,8 @@ export const InFlightTracker: React.FC<InFlightTrackerProps> = ({
         : 'Human Operator Override: Mitigating operational factors reviewed; risk flags bypassed under VP delegated authority.';
     } else if (actionType === 'Approve') {
       defaultReason = isAr
-        ? 'موافقة نهائية مباشرة: تم تدقيق المنصب والشخص لمزامنة تخطيط الموارد البشرية ERP'
-        : 'Direct Human Approval: Position and person attributes validated for ERP master synchronization.';
+        ? 'تسجيل موافقة المراجع البشري في العرض التجريبي؛ لا يتم تحديث نظام ERP.'
+        : 'Human reviewer records an approval in this demonstration; no ERP update is performed.';
     } else if (actionType === 'Return') {
       defaultReason = isAr
         ? 'إرجاع للتعديل: متطلبات الدرجة الوظيفية أو الميزانية تستوجب تصحيح مدير الخط المباشر'
@@ -269,7 +269,7 @@ export const InFlightTracker: React.FC<InFlightTrackerProps> = ({
               <span className="text-xs text-slate-500 font-medium">
                 {isAr
                   ? 'رادار المخاطر التنبؤي وحوكمة القرار البشري والإجراءات الجماعية'
-                  : 'XGBoost/LightGBM Risk Radar & High-Throughput Bulk Operations'}
+                  : 'Deterministic Demo Risk Indicators & Human Review'}
               </span>
             </div>
             <h2 className="text-lg font-bold text-slate-900 mt-0.5">
@@ -277,8 +277,8 @@ export const InFlightTracker: React.FC<InFlightTrackerProps> = ({
             </h2>
             <p className="text-xs text-slate-500 mt-1 max-w-2xl">
               {isAr
-                ? 'مراقبة حية ودقيقة لطلبات تعيين ونقل الأشخاص والمناصب. يقوم مصنفان بتحديد احتمالية الإرجاع وخطر التأخير مع تفكيك أسباب الخطر (SHAP).'
-                : 'Continuous monitoring of active Position-to-Person requests. ML classifiers calculate Return Risk and Delay Risk with additive SHAP explanations and high-throughput bulk actions.'}
+                ? 'مراقبة طلبات العرض التجريبية. تنتج القواعد الثابتة مؤشرات توضيحية للمخاطر، ويظل القرار النهائي للمراجع البشري المخوّل.'
+                : 'Monitoring of demonstration Position-to-Person requests. Transparent fixed rules generate illustrative risk indicators; authorized reviewers retain decision authority.'}
             </p>
           </div>
 
@@ -421,7 +421,7 @@ export const InFlightTracker: React.FC<InFlightTrackerProps> = ({
                 className="px-3 py-1.5 text-xs font-bold text-white bg-emerald-700 hover:bg-emerald-800 disabled:opacity-40 disabled:cursor-not-allowed rounded-lg shadow-xs transition-colors flex items-center gap-1.5 cursor-pointer"
               >
                 <CheckCircle2 className="w-3.5 h-3.5" />
-                <span>{isAr ? 'اعتماد جماعي (ERP Sync)' : 'Batch Approve'}</span>
+                <span>{isAr ? 'اعتماد جماعي (عرض تجريبي)' : 'Batch Approve'}</span>
               </button>
 
               <button
@@ -438,7 +438,7 @@ export const InFlightTracker: React.FC<InFlightTrackerProps> = ({
         )}
       </div>
 
-      {/* Main 2-Column Split: Case List (5 cols) & Deep Dive + SHAP (7 cols) */}
+      {/* Main 2-Column Split: Case List (5 cols) & Deep Dive + Rule Review (7 cols) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Case List Column */}
         <div className="lg:col-span-5 space-y-3">
@@ -548,7 +548,7 @@ export const InFlightTracker: React.FC<InFlightTrackerProps> = ({
           </div>
         </div>
 
-        {/* Right Column: Case Deep Dive & Tree SHAP Inspection & HITL Actions */}
+        {/* Right Column: Case Deep Dive & Rule-Based Risk Review & HITL Actions */}
         <div className="lg:col-span-7 space-y-4">
           {activeRequest ? (
             <div className="p-6 rounded-xl border border-slate-200 bg-white space-y-5">
@@ -603,7 +603,7 @@ export const InFlightTracker: React.FC<InFlightTrackerProps> = ({
                       <button
                         onClick={() => handleOpenHitlModal(activeRequest, 'Approve')}
                         className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-[#D71921] hover:bg-[#b5141b] text-white transition-colors flex items-center gap-1 shadow-xs cursor-pointer"
-                        title={isAr ? 'اعتماد نهائي وتحديث نظام ERP' : 'Direct final ERP sync approval'}
+                        title={isAr ? 'اعتماد نهائي وتحديث نظام ERP' : 'Record human approval (demo only)'}
                       >
                         <CheckCircle2 className="w-3.5 h-3.5" />
                         <span>{isAr ? 'اعتماد نهائي' : 'Approve'}</span>
@@ -695,7 +695,7 @@ export const InFlightTracker: React.FC<InFlightTrackerProps> = ({
                 </p>
               </div>
 
-              {/* SHAP Waterfall Explainability Section */}
+              {/* Rule-Based Risk Factor Breakdown */}
               {activeRequest.riskPrediction && (
                 <div className="pt-2 border-t border-slate-200">
                   <div className="mb-3">
@@ -703,8 +703,8 @@ export const InFlightTracker: React.FC<InFlightTrackerProps> = ({
                       <Activity className="w-4 h-4 text-[#D71921]" />
                       <span>
                         {isAr
-                          ? 'استنتاج مصنف XGBoost وتحليل أوزان SHAP التفصيلية'
-                          : 'XGBoost Classifier Risk Inference & SHAP Decomposition'}
+                          ? 'تحليل عوامل المخاطر وفق قواعد العرض التجريبي'
+                          : 'Deterministic Demo Risk Indicators & Rule Contributions'}
                       </span>
                     </h4>
                     <p className="text-[11px] text-slate-500">
@@ -748,7 +748,7 @@ export const InFlightTracker: React.FC<InFlightTrackerProps> = ({
             </div>
           ) : (
             <div className="p-12 text-center rounded-xl border border-slate-200 bg-white text-xs text-slate-500">
-              {isAr ? 'حدد طلباً من القائمة لعرض مؤشرات الخطر وتفاصيل SHAP' : 'Select an in-flight request to inspect its risk scores and SHAP explainability.'}
+              {isAr ? 'حدد طلباً تجريبياً لمراجعة مؤشرات الخطر وعوامل القواعد الثابتة' : 'Select a demonstration case to inspect illustrative risk scores and their fixed-rule drivers.'}
             </div>
           )}
         </div>

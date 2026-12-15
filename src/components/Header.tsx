@@ -1,11 +1,11 @@
 import React from 'react';
-import { ShieldCheck, UserCheck, Activity, GitBranch, FileText, Sparkles, Globe } from 'lucide-react';
+import { ShieldCheck, UserCheck, Activity, GitBranch, FileText, Sparkles, Globe, ClipboardCheck } from 'lucide-react';
 
 interface HeaderProps {
   role: 'manager' | 'hr';
   onRoleChange: (role: 'manager' | 'hr') => void;
-  activeTab: 'wizard' | 'tracking' | 'mining' | 'audit';
-  onTabChange: (tab: 'wizard' | 'tracking' | 'mining' | 'audit') => void;
+  activeTab: 'wizard' | 'tracking' | 'mining' | 'audit' | 'decision';
+  onTabChange: (tab: 'wizard' | 'tracking' | 'mining' | 'audit' | 'decision') => void;
   lang: 'en' | 'ar';
   onLangToggle: () => void;
   onOpenAssistant: () => void;
@@ -26,7 +26,7 @@ export const Header: React.FC<HeaderProps> = ({
 
   return (
     <header className="border-b border-slate-200 bg-white sticky top-0 z-40">
-      {/* Top Emirates Brand Ribbon */}
+      {/* Prototype brand ribbon */}
       <div className="h-1 w-full bg-gradient-to-r from-[#D71921] via-[#BA9653] to-[#D71921]" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -34,12 +34,12 @@ export const Header: React.FC<HeaderProps> = ({
           {/* Zone 1: Brand Wordmark */}
           <div className="flex items-center gap-3 shrink-0">
             <div className="w-9 h-9 rounded bg-[#D71921] flex items-center justify-center text-white font-bold tracking-wider shadow-sm">
-              <span className="text-xs font-serif font-black tracking-tighter">EK</span>
+              <span className="text-xs font-serif font-black tracking-tighter">RFT</span>
             </div>
             <div>
               <div className="flex items-center gap-2">
                 <span className="font-semibold text-slate-900 tracking-tight text-base whitespace-nowrap">
-                  {isAr ? 'مجموعة طيران الإمارات' : 'Emirates Group'}
+                  {isAr ? 'صحيح من المرة الأولى' : 'Right First Time'}
                 </span>
                 <span className="text-slate-300 font-light">|</span>
                 <span className="text-xs font-medium text-[#BA9653] uppercase tracking-wider whitespace-nowrap">
@@ -48,8 +48,8 @@ export const Header: React.FC<HeaderProps> = ({
               </div>
               <p className="text-[11px] text-slate-500 whitespace-nowrap hidden sm:block">
                 {isAr
-                  ? 'العمليات الذكية لربط المناصب بالأشخاص وذكاء المخاطر'
-                  : 'Smart Position-to-Person Operations & Risk Intelligence'}
+                  ? 'نموذج أولي مستقل لسير العمل بمشاركة الإنسان'
+                  : 'Independent Human-in-the-Loop Workflow Prototype'}
               </p>
             </div>
           </div>
@@ -98,6 +98,14 @@ export const Header: React.FC<HeaderProps> = ({
             </button>
 
             <button
+              onClick={() => onTabChange('decision')}
+              className={`px-3 py-2 rounded-md transition-colors flex items-center gap-1.5 whitespace-nowrap ${activeTab === 'decision' ? 'text-[#D71921] bg-red-50/70 font-semibold' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'}`}
+            >
+              <ClipboardCheck className="w-4 h-4" />
+              <span>{isAr ? 'ملخص القرار' : 'Decision Brief'}</span>
+            </button>
+
+            <button
               onClick={() => onTabChange('audit')}
               className={`px-3 py-2 rounded-md transition-colors flex items-center gap-1.5 whitespace-nowrap ${
                 activeTab === 'audit'
@@ -140,8 +148,8 @@ export const Header: React.FC<HeaderProps> = ({
                 }`}
                 title={
                   isAr
-                    ? 'وضع عمليات الموارد البشرية: فحص مصنف المخاطر، أوزان SHAP، تعدين الاختناقات، وحوكمة القرارات'
-                    : 'HR Operations / Process Owner Mode: Inspect risk classifier, SHAP, bottleneck mining, and HITL decisions'
+                    ? 'وضع عمليات الموارد البشرية: فحص مؤشرات القواعد الثابتة، اختناقات العمليات، وحوكمة القرار البشري'
+                    : 'HR Operations / Process Owner Mode: Inspect demo rule indicators, process bottlenecks, and human-review decisions'
                 }
               >
                 <ShieldCheck className="w-3.5 h-3.5 text-[#BA9653]" />
@@ -196,6 +204,12 @@ export const Header: React.FC<HeaderProps> = ({
             }`}
           >
             {isAr ? 'التعدين' : 'Mining'}
+          </button>
+          <button
+            onClick={() => onTabChange('decision')}
+            className={`py-1 px-2 rounded font-medium ${activeTab === 'decision' ? 'text-[#D71921] font-bold' : 'text-slate-600'}`}
+          >
+            {isAr ? 'القرار' : 'Decision'}
           </button>
           <button
             onClick={() => onTabChange('audit')}

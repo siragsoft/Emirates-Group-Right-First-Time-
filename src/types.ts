@@ -72,15 +72,15 @@ export interface ShapAttribution {
 }
 
 export interface RiskPrediction {
-  returnRisk: number; // 0 to 100
-  delayRisk: number; // 0 to 100
+  returnRisk: number; // illustrative heuristic index, 0 to 100; not a calibrated probability
+  delayRisk: number; // illustrative heuristic index, 0 to 100; not a calibrated probability
   compositeRiskScore: number; // 0 to 100
   riskTier: RiskTier;
   shapValues: ShapAttribution[];
   recommendedAction: string;
   autoExpressLaneEligible: boolean;
-  predictedCycleDays: number;
-  confidence: number;
+  predictedCycleDays?: number; // Reserved for future validation against real pilot data
+  confidence?: number; // Reserved for a future calibrated model; unavailable in this demo.
 }
 
 export interface P2PRequest {
@@ -230,6 +230,7 @@ export interface AuditLogEntry {
     | 'HR_OPS_APPROVED'
     | 'RETURNED_TO_MANAGER'
     | 'EXPRESS_LANE_ROUTED'
+    | 'EXPRESS_LANE_RECOMMENDED'
     | 'ERP_PERSON_SYNCED';
   details: string;
   metadata?: {

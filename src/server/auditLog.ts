@@ -106,8 +106,8 @@ export const inMemoryRequests: P2PRequest[] = [
     trackingNumber: 'P2P-EK-2026-0105',
     requestType: 'Lateral Transfer',
     title: 'Express Lane Transfer: Elena Rostova Reliability Lead',
-    status: 'Express Lane Synced',
-    currentStepOwner: 'ERP Core Synced',
+    status: 'In HR Ops Review',
+    currentStepOwner: 'HR Operations (Human Review Required)',
     department: 'Engineering',
     targetDepartment: 'Engineering',
     employeeId: 'EK-71822',
@@ -310,7 +310,7 @@ for (const req of inMemoryRequests) {
   req.riskPrediction = evaluateRequestRisk(req);
 }
 
-// In-Memory Immutable Audit Trail
+// In-memory demonstration audit log (not immutable or persistent)
 export const inMemoryAuditLog: AuditLogEntry[] = [
   {
     id: 'AUD-9901',
@@ -330,14 +330,14 @@ export const inMemoryAuditLog: AuditLogEntry[] = [
     timestamp: '2026-10-12T09:14:55Z',
     caseId: 'REQ-2026-108',
     trackingNumber: 'P2P-EK-2026-0108',
-    actor: 'XGBoost Risk Classifier v3.4',
-    actorRole: 'AI Risk Engine',
+    actor: 'Deterministic Risk Heuristic (Demo)',
+    actorRole: 'System Rule Engine',
     actionType: 'RISK_SCORING_COMPUTED',
-    details: 'Calculated Return Risk: 28% | Delay Risk: 38% | Risk Tier: Low. Top SHAP: Standard Command progression (-15%), Grade Jump +2 (+28%).',
+    details: 'Illustrative demo heuristic scores: Return Risk 28% | Delay Risk 38% | Tier Low. Factors are fixed rule contributions, not model explanations.',
     metadata: {
       returnRisk: 28,
       delayRisk: 38,
-      shapSummary: '+28% Substantial Grade Jump (> +2), -15% Headcount Budget Authorization'
+      shapSummary: 'Illustrative fixed-rule factors; not SHAP values'
     }
   },
   {
@@ -385,8 +385,8 @@ export const inMemoryAuditLog: AuditLogEntry[] = [
     trackingNumber: 'P2P-EK-2026-0105',
     actor: 'P2P Express Lane Orchestrator',
     actorRole: 'System Rule Engine',
-    actionType: 'EXPRESS_LANE_ROUTED',
-    details: 'Zero-discrepancy intra-department lateral transfer routed to Express Lane. Auto-synced to Emirates ERP Core within 10 hours.',
+    actionType: 'EXPRESS_LANE_RECOMMENDED',
+    details: 'Zero-discrepancy intra-department lateral transfer marked as an Express Lane candidate for human review. No live ERP synchronization.',
     metadata: {
       returnRisk: 12,
       delayRisk: 8

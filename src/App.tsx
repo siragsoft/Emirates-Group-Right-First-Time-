@@ -5,12 +5,13 @@ import { InFlightTracker } from './components/InFlightTracker.js';
 import { ProcessMiningView } from './components/ProcessMiningView.js';
 import { AuditTrailView } from './components/AuditTrailView.js';
 import { AssistantWidget } from './components/AssistantWidget.js';
+import { DecisionBriefView } from './components/DecisionBriefView.js';
 import { Sparkles, CheckCircle2, ShieldCheck, ArrowRight } from 'lucide-react';
 import { translations } from './utils/i18n.js';
 
 export default function App() {
   const [role, setRole] = useState<'manager' | 'hr'>('manager');
-  const [activeTab, setActiveTab] = useState<'wizard' | 'tracking' | 'mining' | 'audit'>('wizard');
+  const [activeTab, setActiveTab] = useState<'wizard' | 'tracking' | 'mining' | 'audit' | 'decision'>('wizard');
   const [lang, setLang] = useState<'en' | 'ar'>('en');
   const [isAssistantOpen, setIsAssistantOpen] = useState(false);
   const [selectedRequestId, setSelectedRequestId] = useState<string | null>(null);
@@ -75,7 +76,7 @@ export default function App() {
           <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
           <div>
             <div className="font-bold text-[#BA9653]">
-              {lang === 'ar' ? 'تأكيد نظام طيران الإمارات (RFT)' : 'Emirates RFT System Confirmation'}
+              {lang === 'ar' ? 'تأكيد النموذج الأولي RFT' : 'Right First Time Prototype Confirmation'}
             </div>
             <div className="text-slate-200 mt-0.5">{toastMessage}</div>
           </div>
@@ -114,11 +115,11 @@ export default function App() {
           </div>
 
           <div className="flex items-center gap-3 text-slate-500">
-            <span>{t.dubaiHQ}</span>
+            <span>{lang === 'ar' ? 'بيئة نموذج أولي مستقلة' : 'Independent Prototype Environment'}</span>
             <span className="text-slate-300">·</span>
             <span className="font-mono text-emerald-700 font-semibold flex items-center gap-1">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 inline-block" />
-              {t.erpOnline}
+              {lang === 'ar' ? 'بيانات تجريبية' : 'Synthetic Demo Data'}
             </span>
           </div>
         </div>
@@ -147,6 +148,10 @@ export default function App() {
         {activeTab === 'audit' && (
           <AuditTrailView lang={lang} />
         )}
+
+        {activeTab === 'decision' && (
+          <DecisionBriefView lang={lang} selectedRequestId={selectedRequestId} />
+        )}
       </main>
 
       {/* Floating Bilingual AI Assistant Drawer */}
@@ -165,7 +170,7 @@ export default function App() {
           title={lang === 'ar' ? 'فتح المساعد الذكي' : 'Open Bilingual Assistant'}
         >
           <Sparkles className="w-4 h-4" />
-          <span>{lang === 'ar' ? 'المساعد الذكي' : 'Emirates AI Assistant'}</span>
+          <span>{lang === 'ar' ? 'المساعد الذكي' : 'RFT Assistant'}</span>
         </button>
       )}
 
@@ -175,16 +180,16 @@ export default function App() {
           <div>
             <span>
               {lang === 'ar'
-                ? '© 2026 مجموعة طيران الإمارات · قطاع الموارد البشرية والفاعلية التنظيمية'
-                : '© 2026 The Emirates Group · Human Resources & Organization Effectiveness'}
+                ? '© 2026 Right First Time · Independent Prototype'
+                : '© 2026 Right First Time · Independent Prototype'}
             </span>
           </div>
           <div className="flex items-center gap-4 text-slate-400">
             <span>{lang === 'ar' ? 'بروتوكول صحيح من المرة الأولى (RFT)' : 'Right First Time (RFT) Protocol'}</span>
             <span>·</span>
-            <span>XGBoost & LightGBM SHAP Analytics</span>
+            <span>Deterministic Demo Rules</span>
             <span>·</span>
-            <span>Workday ERP Sync Gateway</span>
+            <span>No Live ERP Integration</span>
           </div>
         </div>
       </footer>
