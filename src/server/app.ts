@@ -295,10 +295,8 @@ export function createExpressApp() {
         request.currentStepOwner = 'Line Manager (Awaiting Correction)';
       } else if (action === 'Accept') {
         auditActionType = 'HITL_ACCEPTED_RECOMMENDATION';
-        if (request.riskPrediction?.autoExpressLaneEligible) {
-          request.status = 'Express Lane Synced';
-          request.currentStepOwner = 'Awaiting authorized human review (Demo)';
-        }
+        request.status = 'In HR Ops Review';
+        request.currentStepOwner = 'HR Operations (Human Review Required)';
       }
 
       logAuditEntry({
