@@ -26,7 +26,7 @@ export const Header: React.FC<HeaderProps> = ({
 
   return (
     <header className="border-b border-slate-200 bg-white sticky top-0 z-40">
-      {/* Top Emirates Brand Ribbon */}
+      {/* Prototype brand ribbon */}
       <div className="h-1 w-full bg-gradient-to-r from-[#D71921] via-[#BA9653] to-[#D71921]" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -34,7 +34,7 @@ export const Header: React.FC<HeaderProps> = ({
           {/* Zone 1: Brand Wordmark */}
           <div className="flex items-center gap-3 shrink-0">
             <div className="w-9 h-9 rounded bg-[#D71921] flex items-center justify-center text-white font-bold tracking-wider shadow-sm">
-              <span className="text-xs font-serif font-black tracking-tighter">EK</span>
+              <span className="text-xs font-serif font-black tracking-tighter">RFT</span>
             </div>
             <div>
               <div className="flex items-center gap-2">
@@ -48,8 +48,8 @@ export const Header: React.FC<HeaderProps> = ({
               </div>
               <p className="text-[11px] text-slate-500 whitespace-nowrap hidden sm:block">
                 {isAr
-                  ? 'العمليات الذكية لربط المناصب بالأشخاص وذكاء المخاطر'
-                  : 'Smart Position-to-Person Operations & Risk Intelligence'}
+                  ? 'نموذج أولي مستقل لسير العمل بمشاركة الإنسان'
+                  : 'Independent Human-in-the-Loop Workflow Prototype'}
               </p>
             </div>
           </div>
