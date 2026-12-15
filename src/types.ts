@@ -80,7 +80,7 @@ export interface RiskPrediction {
   recommendedAction: string;
   autoExpressLaneEligible: boolean;
   predictedCycleDays: number;
-  confidence: number;
+  confidence?: number; // Reserved for a future calibrated model; unavailable in this demo.
 }
 
 export interface P2PRequest {
