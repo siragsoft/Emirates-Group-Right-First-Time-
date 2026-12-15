@@ -55,7 +55,7 @@ export default function App() {
           <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
           <div>
             <div className="font-bold text-[#BA9653]">
-              {lang === 'ar' ? 'تأكيد نظام طيران الإمارات (RFT)' : 'Emirates RFT System Confirmation'}
+              {lang === 'ar' ? 'تأكيد النموذج الأولي RFT' : 'Right First Time Prototype Confirmation'}
             </div>
             <div className="text-slate-200 mt-0.5">{toastMessage}</div>
           </div>
@@ -125,6 +125,10 @@ export default function App() {
         {activeTab === 'audit' && (
           <AuditTrailView lang={lang} />
         )}
+
+        {activeTab === 'decision' && (
+          <DecisionBriefView lang={lang} selectedRequestId={selectedRequestId} />
+        )}
       </main>
 
       {/* Floating Bilingual AI Assistant Drawer */}
@@ -153,8 +157,8 @@ export default function App() {
           <div>
             <span>
               {lang === 'ar'
-                ? '© 2026 مجموعة طيران الإمارات · قطاع الموارد البشرية والفاعلية التنظيمية'
-                : '© 2026 The Emirates Group · Human Resources & Organization Effectiveness'}
+                ? '© 2026 Right First Time · Independent Prototype'
+                : '© 2026 Right First Time · Independent Prototype'}
             </span>
           </div>
           <div className="flex items-center gap-4 text-slate-400">
