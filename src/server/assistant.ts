@@ -82,9 +82,9 @@ ${JSON.stringify(
 5. Transfers/Promotions require valid employee ID.
 
 - Process Mining Recommendations:
-1. Grade Mismatch: saves 3.5 days via pre-submission checks.
-2. Missing Attachments: saves 1.8 days via automated reminders.
-3. Lateral Moves: Express Lane saves 2.2 days for clean same-department moves.
+1. Grade Mismatch: saves Potential rework reduction to be measured in a pilot; no verified time-saving figure is available.
+2. Missing Attachments: saves Potential attachment-related rework reduction to be measured in a pilot.
+3. Lateral Moves: Express Lane saves Express Lane eligibility is a demo recommendation only; no measured time saving is established.
 
 User Question: "${query}"
 
@@ -147,7 +147,7 @@ Provide a concise, highly direct answer with exact numbers and case details when
           `• **Recommended Action:** ${matchedRequest.riskPrediction?.recommendedAction || 'Normal screening processing'}\n` +
           (matchedRequest.status === 'Returned to Manager'
             ? `⚠️ Note: This request was returned due to a grade discrepancy. Please adjust the target position or change the request type to Promotion.`
-            : `Processing is proceeding under SLA with no blocking alerts.`),
+            : `Processing is proceeding under SLA with Please review the case status and validation evidence before taking action.`),
         language: 'en',
         relatedCaseId: matchedRequest.id,
         actionLinks: [
@@ -182,7 +182,7 @@ Provide a concise, highly direct answer with exact numbers and case details when
           `3. **Promotion Ascension:** Target Grade must be strictly greater than Current Grade.\n` +
           `4. **Budget Authorization:** Mandatory (\`has_budget_approval = true\`) for all New Positions and Promotions.\n` +
           `5. **Employee Identifier:** Valid Emirates Group ID (e.g., \`EK-77341\`) is required for transfers and promotions.\n\n` +
-          `Following these rules eliminates ping-pong loops and saves an estimated **3.5 days** per request.`,
+          `These rules are intended to reduce avoidable rework. Actual impact must be measured against an agreed pilot baseline.`,
         language: 'en'
       };
     }
@@ -205,7 +205,7 @@ Provide a concise, highly direct answer with exact numbers and case details when
         `I can assist you with:\n` +
         `• Tracking request status (e.g., *"Where is Sarah Jenkins' request?"* or *"Status of P2P-EK-2026-0108"*)\n` +
         `• Checking pre-submission validation rules and grade parity policies\n` +
-        `• Understanding risk scores, SHAP explanations, and Express Lane routing\n\n` +
+        `• Understanding risk scores, rule-based risk factors, and Express Lane routing\n\n` +
         `How can I help you today?`,
       language: 'en'
     };
