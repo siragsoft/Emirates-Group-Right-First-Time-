@@ -96,7 +96,7 @@ export function predictRisk(input: RiskInferenceInput): RiskPrediction {
         value: `+${gradeDelta} Grade Levels`,
         impact: +28,
         impactType: 'increases_risk',
-        explanation: `+28% Risk: Promotion of +${gradeDelta} grades may require additional governance review under the policy configured for the pilot.`
+        explanation: ` +28 heuristic points: Promotion of +${gradeDelta} grades may require additional governance review under the policy configured for the pilot.`
       });
     } else if (gradeDelta === 1) {
       rawReturnScore -= 8;
@@ -107,7 +107,7 @@ export function predictRisk(input: RiskInferenceInput): RiskPrediction {
         value: '+1 Grade Level',
         impact: -8,
         impactType: 'decreases_risk',
-        explanation: '-8% Risk: Standard single grade step matches standard Emirates career progression pathways.'
+        explanation: ' -8 heuristic points: Standard single grade step matches standard Emirates career progression pathways.'
       });
     }
   } else if (input.requestType === 'Lateral Transfer') {
@@ -120,7 +120,7 @@ export function predictRisk(input: RiskInferenceInput): RiskPrediction {
         value: `Target G${targetG} vs Current G${currentG}`,
         impact: +45,
         impactType: 'increases_risk',
-        explanation: '+45% Risk: Lateral transfers with grade mismatch should be reviewed against the approved policy before routing.'
+        explanation: ' +45 heuristic points: Lateral transfers with grade mismatch should be reviewed against the approved policy before routing.'
       });
     }
   }
@@ -136,7 +136,7 @@ export function predictRisk(input: RiskInferenceInput): RiskPrediction {
       value: `${justLen} characters`,
       impact: +16,
       impactType: 'increases_risk',
-      explanation: '+16% Risk: Brief justifications lack operational justification context needed for HR endorsement.'
+      explanation: ' +16 heuristic points: Brief justifications lack operational justification context needed for HR endorsement.'
     });
   } else if (justLen >= 60) {
     rawReturnScore -= 10;
@@ -147,7 +147,7 @@ export function predictRisk(input: RiskInferenceInput): RiskPrediction {
       value: `${justLen} characters`,
       impact: -10,
       impactType: 'decreases_risk',
-      explanation: '-10% Risk: Detailed business justification significantly accelerates Line & HR reviewer buy-in.'
+      explanation: ' -10 heuristic points: Detailed business justification significantly accelerates Line & HR reviewer buy-in.'
     });
   }
 
@@ -161,7 +161,7 @@ export function predictRisk(input: RiskInferenceInput): RiskPrediction {
       value: 'No attachments found',
       impact: +20,
       impactType: 'increases_risk',
-      explanation: '+20% Delay Risk: Requests missing position description or organogram trigger manual follow-up emails.'
+      explanation: ' +20 heuristic delay points: Requests missing position description or organogram trigger manual follow-up emails.'
     });
   }
 
@@ -176,7 +176,7 @@ export function predictRisk(input: RiskInferenceInput): RiskPrediction {
       value: 'Zero-Discrepancy Lateral',
       impact: -25,
       impactType: 'decreases_risk',
-      explanation: '-25% Risk: Qualifies for automated fast-track routing directly to HR Operations Finalizer.'
+      explanation: ' -25 heuristic points: Qualifies for automated fast-track routing directly to HR Operations Finalizer.'
     });
   }
 
