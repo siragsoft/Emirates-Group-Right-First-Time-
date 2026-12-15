@@ -13,17 +13,15 @@ export interface RiskInferenceInput {
 }
 
 /**
- * In-Memory XGBoost / LightGBM Classifier Simulator
- * Simulates trained gradient-boosted decision tree ensemble outputs,
- * calibrated probability sigmoids, and SHAP (SHapley Additive exPlanations)
- * tree-explainer feature attribution calculations.
+ * Deterministic Risk Heuristic Simulator (Demo)
+ * Applies fixed, transparent rule-based adjustments to illustrative risk scores.
+ * This is not a trained XGBoost/LightGBM model and does not calculate SHAP values.
  */
 export function predictRisk(input: RiskInferenceInput): RiskPrediction {
   const shapValues: ShapAttribution[] = [];
 
-  // Base priors from historical baseline training corpus (820 cases)
-  // Base log-odds for Return Risk: ~0.28 (28% prior return rate across company)
-  // Base log-odds for Delay Risk: ~0.35 (35% prior delay rate)
+  // Illustrative demo starting scores only; these are not derived from company history
+  // or a validated training corpus.
   let rawReturnScore = 18; // base risk percentage
   let rawDelayScore = 22; // base risk percentage
 
@@ -72,7 +70,7 @@ export function predictRisk(input: RiskInferenceInput): RiskPrediction {
       value: 'Pending / Unverified',
       impact: +38,
       impactType: 'increases_risk',
-      explanation: '+38% Return Risk: Historical models show 84% of unverified budget requests get returned by Finance.'
+      explanation: '+38% Return Risk: Illustrative rule-based risk adjustment; not a measured historical rate.'
     });
   } else if (input.hasBudgetApproval) {
     rawReturnScore -= 15;
@@ -83,7 +81,7 @@ export function predictRisk(input: RiskInferenceInput): RiskPrediction {
       value: 'Verified by Finance',
       impact: -15,
       impactType: 'decreases_risk',
-      explanation: '-15% Return Risk: Headcount budget code is pre-validated against Corporate Finance database.'
+      explanation: '-15% Return Risk: Budget approval is represented by the demo input; no Finance database is queried.'
     });
   }
 
