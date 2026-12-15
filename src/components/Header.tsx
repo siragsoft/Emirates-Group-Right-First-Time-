@@ -1,11 +1,11 @@
 import React from 'react';
-import { ShieldCheck, UserCheck, Activity, GitBranch, FileText, Sparkles, Globe } from 'lucide-react';
+import { ShieldCheck, UserCheck, Activity, GitBranch, FileText, Sparkles, Globe, ClipboardCheck } from 'lucide-react';
 
 interface HeaderProps {
   role: 'manager' | 'hr';
   onRoleChange: (role: 'manager' | 'hr') => void;
-  activeTab: 'wizard' | 'tracking' | 'mining' | 'audit';
-  onTabChange: (tab: 'wizard' | 'tracking' | 'mining' | 'audit') => void;
+  activeTab: 'wizard' | 'tracking' | 'mining' | 'audit' | 'decision';
+  onTabChange: (tab: 'wizard' | 'tracking' | 'mining' | 'audit' | 'decision') => void;
   lang: 'en' | 'ar';
   onLangToggle: () => void;
   onOpenAssistant: () => void;
@@ -39,7 +39,7 @@ export const Header: React.FC<HeaderProps> = ({
             <div>
               <div className="flex items-center gap-2">
                 <span className="font-semibold text-slate-900 tracking-tight text-base whitespace-nowrap">
-                  {isAr ? 'مجموعة طيران الإمارات' : 'Emirates Group'}
+                  {isAr ? 'صحيح من المرة الأولى' : 'Right First Time'}
                 </span>
                 <span className="text-slate-300 font-light">|</span>
                 <span className="text-xs font-medium text-[#BA9653] uppercase tracking-wider whitespace-nowrap">
@@ -98,7 +98,15 @@ export const Header: React.FC<HeaderProps> = ({
             </button>
 
             <button
-              onClick={() => onTabChange('audit')}
+              onClick={() => onTabChange('decision')}
+              className={`px-3 py-2 rounded-md transition-colors flex items-center gap-1.5 whitespace-nowrap ${activeTab === 'decision' ? 'text-[#D71921] bg-red-50/70 font-semibold' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'}`}
+            >
+              <ClipboardCheck className="w-4 h-4" />
+              <span>{isAr ? 'ملخص القرار' : 'Decision Brief'}</span>
+            </button>
+
+            <button
+              onClick={() => onTabChange('audit')
               className={`px-3 py-2 rounded-md transition-colors flex items-center gap-1.5 whitespace-nowrap ${
                 activeTab === 'audit'
                   ? 'text-[#D71921] bg-red-50/70 font-semibold'
@@ -198,7 +206,13 @@ export const Header: React.FC<HeaderProps> = ({
             {isAr ? 'التعدين' : 'Mining'}
           </button>
           <button
-            onClick={() => onTabChange('audit')}
+            onClick={() => onTabChange('decision')}
+            className={`py-1 px-2 rounded font-medium ${activeTab === 'decision' ? 'text-[#D71921] font-bold' : 'text-slate-600'}`}
+          >
+            {isAr ? 'القرار' : 'Decision'}
+          </button>
+          <button
+            onClick={() => onTabChange('audit')
             className={`py-1 px-2 rounded font-medium ${
               activeTab === 'audit' ? 'text-[#D71921] font-bold' : 'text-slate-600'
             }`}
