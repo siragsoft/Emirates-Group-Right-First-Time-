@@ -14,7 +14,7 @@ Suggested one-line description:
 - **Predict:** flag cases with potential return or delay risk using the current transparent heuristic.
 - **Explain:** show which input conditions contributed to the risk indication.
 - **Human decision:** reviewers retain authority to approve, reject, return, or override with a reason.
-- **Audit:** keep a chronological record of actions in the prototype.
+- **Decision Brief:** assemble validation results, rule-based risk drivers, evidence gaps, a human-review checklist, provenance, and case activity into one case pack.\n- **Audit:** keep a chronological record of actions in the prototype.
 
 ## Claims we can safely make
 
