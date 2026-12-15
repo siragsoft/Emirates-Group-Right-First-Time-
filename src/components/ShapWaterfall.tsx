@@ -45,12 +45,12 @@ export const ShapWaterfall: React.FC<ShapWaterfallProps> = ({
       {/* Top Gauge Summary */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-sm">
         <div className="p-3 rounded-lg border border-slate-200 bg-slate-50/50">
-          <div className="text-xs text-slate-500 font-medium">{isAr ? 'خطر الإرجاع' : 'Return Risk'}</div>
+          <div className="text-xs text-slate-500 font-medium">{isAr ? 'مؤشر خطر الإرجاع' : 'Return Risk Index'}</div>
           <div className="flex items-baseline gap-2 mt-1">
             <span className="text-2xl font-bold font-mono tabular-nums text-slate-900">
-              {returnRisk}%
+              {returnRisk}/100
             </span>
-            <span className="text-[11px] text-slate-500">{isAr ? 'احتمالية الإرجاع للمدير' : 'P(Bounce to Mgr)'}</span>
+            <span className="text-[11px] text-slate-500">{isAr ? 'مؤشر إرشادي من 100' : 'Heuristic index / 100'}</span>
           </div>
           <div className="w-full bg-slate-200 h-1.5 rounded-full mt-2 overflow-hidden">
             <div
@@ -63,12 +63,12 @@ export const ShapWaterfall: React.FC<ShapWaterfallProps> = ({
         </div>
 
         <div className="p-3 rounded-lg border border-slate-200 bg-slate-50/50">
-          <div className="text-xs text-slate-500 font-medium">{isAr ? 'خطر التأخير' : 'Delay Risk'}</div>
+          <div className="text-xs text-slate-500 font-medium">{isAr ? 'مؤشر خطر التأخير' : 'Delay Risk Index'}</div>
           <div className="flex items-baseline gap-2 mt-1">
             <span className="text-2xl font-bold font-mono tabular-nums text-slate-900">
-              {delayRisk}%
+              {delayRisk}/100
             </span>
-            <span className="text-[11px] text-slate-500">{isAr ? 'احتمالية تجاوز SLA' : 'P(SLA Breach)'}</span>
+            <span className="text-[11px] text-slate-500">{isAr ? 'مؤشر إرشادي من 100' : 'Heuristic index / 100'}</span>
           </div>
           <div className="w-full bg-slate-200 h-1.5 rounded-full mt-2 overflow-hidden">
             <div
@@ -89,7 +89,7 @@ export const ShapWaterfall: React.FC<ShapWaterfallProps> = ({
           </div>
           {predictedCycleDays && (
             <p className="text-[11px] text-slate-500 mt-1 font-mono tabular-nums">
-              {isAr ? `دورة متوقعة: ~${predictedCycleDays} أيام` : `Est. cycle: ~${predictedCycleDays} days`}
+              {isAr ? `تقدير تجريبي غير معتمد: ~${predictedCycleDays} أيام` : `Unvalidated demo estimate: ~${predictedCycleDays} days`}
             </p>
           )}
         </div>
