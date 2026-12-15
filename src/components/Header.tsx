@@ -212,7 +212,7 @@ export const Header: React.FC<HeaderProps> = ({
             {isAr ? 'القرار' : 'Decision'}
           </button>
           <button
-            onClick={() => onTabChange('audit')
+            onClick={() => onTabChange('audit')}
             className={`py-1 px-2 rounded font-medium ${
               activeTab === 'audit' ? 'text-[#D71921] font-bold' : 'text-slate-600'
             }`}
