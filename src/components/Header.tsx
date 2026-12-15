@@ -106,7 +106,7 @@ export const Header: React.FC<HeaderProps> = ({
             </button>
 
             <button
-              onClick={() => onTabChange('audit')
+              onClick={() => onTabChange('audit')}
               className={`px-3 py-2 rounded-md transition-colors flex items-center gap-1.5 whitespace-nowrap ${
                 activeTab === 'audit'
                   ? 'text-[#D71921] bg-red-50/70 font-semibold'
