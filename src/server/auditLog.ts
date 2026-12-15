@@ -385,7 +385,7 @@ export const inMemoryAuditLog: AuditLogEntry[] = [
     trackingNumber: 'P2P-EK-2026-0105',
     actor: 'P2P Express Lane Orchestrator',
     actorRole: 'System Rule Engine',
-    actionType: 'EXPRESS_LANE_ROUTED',
+    actionType: 'EXPRESS_LANE_RECOMMENDED',
     details: 'Zero-discrepancy intra-department lateral transfer marked as an Express Lane candidate for human review. No live ERP synchronization.',
     metadata: {
       returnRisk: 12,
