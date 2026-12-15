@@ -87,7 +87,7 @@ export function createExpressApp() {
       logAuditEntry({
         caseId: req.body.caseId || 'INFERENCE-RUN',
         trackingNumber: req.body.trackingNumber || 'P2P-INFERENCE',
-        actor: 'XGBoost Risk Classifier v3.4',
+        actor: 'Deterministic Risk Heuristic (Demo)',
         actorRole: 'AI Risk Engine',
         actionType: 'RISK_SCORING_COMPUTED',
         details: `Calculated Return Risk: ${risk.returnRisk}% | Delay Risk: ${risk.delayRisk}% | Tier: ${risk.riskTier}`,
@@ -116,7 +116,7 @@ export function createExpressApp() {
     }
   });
 
-  // API Route 4: Immutable Audit Trail Log
+  // API Route 4: In-memory demonstration audit log (not immutable or persistent)
   app.get('/api/audit-log', (req, res) => {
     try {
       const { caseId, limit } = req.query;
@@ -193,7 +193,7 @@ export function createExpressApp() {
       const isExpress = riskPrediction.autoExpressLaneEligible;
       const status = isExpress ? 'Express Lane Synced' : 'In HR Ops Review';
       const currentStepOwner = isExpress
-        ? 'ERP Core Synced'
+        ? 'Simulated ERP Handoff (Demo)'
         : 'HR Operations (Initial Triage)';
 
       const newRequest: P2PRequest = {
@@ -247,7 +247,7 @@ export function createExpressApp() {
           actor: 'P2P Express Lane Orchestrator',
           actorRole: 'System Rule Engine',
           actionType: 'EXPRESS_LANE_ROUTED',
-          details: 'Zero-discrepancy intra-department lateral transfer routed to Express Lane. Auto-synced to Emirates ERP Core.',
+          details: 'Zero-discrepancy intra-department lateral transfer routed to Express Lane. Simulated ERP handoff for demonstration only; no live Emirates ERP connection.',
           metadata: {
             returnRisk: riskPrediction.returnRisk,
             delayRisk: riskPrediction.delayRisk
