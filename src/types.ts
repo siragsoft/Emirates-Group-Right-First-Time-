@@ -200,7 +200,8 @@ export interface AuditLogEntry {
     | 'HITL_OVERRIDE_FLAGGED'
     | 'HR_OPS_APPROVED'
     | 'RETURNED_TO_MANAGER'
-    | 'EXPRESS_LANE_ROUTED'\n    | 'EXPRESS_LANE_RECOMMENDED'
+    | 'EXPRESS_LANE_ROUTED'
+    | 'EXPRESS_LANE_RECOMMENDED'
     | 'ERP_PERSON_SYNCED';
   details: string;
   metadata?: {
