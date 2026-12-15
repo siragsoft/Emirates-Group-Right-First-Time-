@@ -79,7 +79,7 @@ export function createExpressApp() {
     }
   });
 
-  // API Route 2: In-Flight Predictive Risk Engine & SHAP Explainability
+  // API Route 2: In-Flight Deterministic Risk Heuristic (Demo)
   app.post('/api/predict-risk', (req, res) => {
     try {
       const risk = predictRisk(req.body);
