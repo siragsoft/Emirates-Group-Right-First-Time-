@@ -1,6 +1,6 @@
 # Right First Time — Human-in-the-Loop P2P Prototype
 
-A demonstration prototype for improving the quality, routing, review, and traceability of position-to-position (P2P) workforce requests.
+A demonstration prototype for improving the quality, routing, review, and traceability of position-to-person (P2P) workforce requests.
 
 > **Prototype disclosure:** This repository is an independent demonstration prototype. It is not an Emirates production system, is not connected to Emirates systems, and has not been validated using Emirates operational data. Names, employee identifiers, requests, event logs, process metrics, and workflow outcomes in the demo are synthetic examples. No Emirates endorsement or production deployment is implied.
 
@@ -14,13 +14,13 @@ The workflow is organized around five stages:
 4. **Human decision** — keep approval, rejection, return, and override decisions with authorized people.
 5. **Audit** — record the sequence of demo actions for review.
 
-The intended outcome is fewer avoidable request returns, clearer accountability, and better visibility into process bottlenecks.
+The intended outcome is fewer avoidable request returns, clearer accountability, and better visibility into process bottlenecks. The new Case Decision Brief assembles the checks and evidence into a reviewer-ready case pack; it does not approve or reject a case.
 
 ## Current implementation status
 
 | Area | Current prototype status |
 |---|---|
-| Smart request validation | Deterministic rule checks in code |
+| Smart request validation | Deterministic rule checks in code |\n| Case Decision Brief | Validation evidence, rule drivers, evidence gaps, human checklist, provenance, and case activity |
 | Risk indication | Deterministic heuristic simulator; **not** a trained ML model |
 | Risk explanation | Deterministic fixed-rule contributions; **not** SHAP values or calibrated probabilities |
 | Process mining | Generated synthetic event log and simulated distributions |
