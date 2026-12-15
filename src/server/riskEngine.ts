@@ -210,10 +210,7 @@ export function predictRisk(input: RiskInferenceInput): RiskPrediction {
     recommendedAction = 'Proactive Attachment Reminder: Prompt manager to attach updated Job Description.';
   }
 
-  // Predicted cycle days based on risk score
-  const predictedCycleDays = Number((1.5 + (compositeRiskScore / 100) * 8.5).toFixed(1));
-
-  // Sort SHAP values by absolute impact descending
+  // Sort illustrative fixed-rule contributions by absolute magnitude
   shapValues.sort((a, b) => Math.abs(b.impact) - Math.abs(a.impact));
 
   return {
@@ -224,8 +221,6 @@ export function predictRisk(input: RiskInferenceInput): RiskPrediction {
     shapValues,
     recommendedAction,
     autoExpressLaneEligible,
-    predictedCycleDays,
-    confidence: 0.92
   };
 }
 
