@@ -20,7 +20,8 @@ The intended outcome is fewer avoidable request returns, clearer accountability,
 
 | Area | Current prototype status |
 |---|---|
-| Smart request validation | Deterministic rule checks in code |\n| Case Decision Brief | Validation evidence, rule drivers, evidence gaps, human checklist, provenance, and case activity |
+| Smart request validation | Deterministic rule checks in code |
+| Case Decision Brief | Validation evidence, rule drivers, evidence gaps, human checklist, provenance, and case activity |
 | Risk indication | Deterministic heuristic simulator; **not** a trained ML model |
 | Risk explanation | Deterministic fixed-rule contributions; **not** SHAP values or calibrated probabilities |
 | Process mining | Generated synthetic event log and simulated distributions |
