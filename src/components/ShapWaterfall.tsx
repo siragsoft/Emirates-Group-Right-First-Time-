@@ -105,7 +105,7 @@ export const ShapWaterfall: React.FC<ShapWaterfallProps> = ({
               <span className="text-xs font-medium text-slate-600">{isAr ? 'حوكمة قياسية' : 'Standard Governance'}</span>
             )}
           </div>
-          <p className="text-[10px] text-slate-400 mt-1">XGBoost LightGBM v3.4</p>
+          <p className="text-[10px] text-slate-400 mt-1">Deterministic Rule Heuristic · Demo</p>
         </div>
       </div>
 
@@ -126,10 +126,10 @@ export const ShapWaterfall: React.FC<ShapWaterfallProps> = ({
       <div>
         <div className="flex items-center justify-between mb-2">
           <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500">
-            {isAr ? 'أوزان شجرة SHAP التفسيرية (محددات مؤشر الخطر)' : 'Tree SHAP Feature Attributions (Classifier Weights)'}
+            {isAr ? 'مساهمات القواعد الثابتة التوضيحية (ليست SHAP)' : 'Illustrative Fixed-Rule Contributions (Not SHAP)'}
           </h4>
           <span className="text-[11px] text-slate-400 font-mono">
-            {isAr ? 'معادلات شابلي اللوغاريتمية' : 'Additive Shapley Log-Odds'}
+            {isAr ? 'تعديلات إرشادية ثابتة وليست معاملات نموذج' : 'Fixed heuristic adjustments (not model coefficients)'}
           </span>
         </div>
 
