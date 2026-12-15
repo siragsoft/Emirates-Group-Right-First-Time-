@@ -99,7 +99,7 @@ export const ShapWaterfall: React.FC<ShapWaterfallProps> = ({
           <div className="mt-1">
             {autoExpressLaneEligible ? (
               <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
-                <CheckCircle2 className="w-3.5 h-3.5" /> {isAr ? 'مؤهل للمسار السريع' : 'Express Eligible'}
+                <CheckCircle2 className="w-3.5 h-3.5" /> {isAr ? 'مرشح لتوصية المسار السريع — مراجعة بشرية' : 'Express Lane Candidate — Human Review'}
               </span>
             ) : (
               <span className="text-xs font-medium text-slate-600">{isAr ? 'حوكمة قياسية' : 'Standard Governance'}</span>
@@ -122,7 +122,7 @@ export const ShapWaterfall: React.FC<ShapWaterfallProps> = ({
         </div>
       )}
 
-      {/* SHAP Feature Attribution Table / Waterfall */}
+      {/* Deterministic rule contribution table (not SHAP) */}
       <div>
         <div className="flex items-center justify-between mb-2">
           <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500">
@@ -204,7 +204,7 @@ export const ShapWaterfall: React.FC<ShapWaterfallProps> = ({
                       isIncrease ? 'text-red-600' : 'text-emerald-600'
                     }`}
                   >
-                    {isIncrease ? `+${item.impact}%` : `${item.impact}%`}
+                    {isIncrease ? `+${item.impact} pts` : `${item.impact} pts`}
                   </span>
                 </div>
 
