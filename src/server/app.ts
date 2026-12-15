@@ -20,6 +20,7 @@ export function createExpressApp() {
   const possiblePositionPaths = [
     path.resolve(process.cwd(), 'data', 'org_positions.json'),
     path.resolve(__dirname, '..', '..', 'data', 'org_positions.json'),
+    path.resolve(__dirname, '..', 'data', 'org_positions.json'),
     path.resolve(__dirname, 'data', 'org_positions.json')
   ];
 
@@ -35,9 +36,23 @@ export function createExpressApp() {
     }
   }
 
+  if (positions.length === 0) {
+    positions = [
+      { id: 'POS-EK-101', title: 'First Officer A380', grade: 8, department: 'Flight Operations', division: 'Flight Deck Crew', reportsTo: 'POS-EK-100', reportsToTitle: 'Fleet Captain A380', currentOccupantId: 'EK-88210', currentOccupantName: 'Capt. Tariq Al-Maktoum', location: 'Dubai Headquarters (EGC)', status: 'Occupied', budgetedFTE: 1 },
+      { id: 'POS-EK-102', title: 'Senior First Officer B777', grade: 9, department: 'Flight Operations', division: 'Flight Deck Crew', reportsTo: 'POS-EK-100', reportsToTitle: 'Fleet Captain B777', currentOccupantId: 'EK-77341', currentOccupantName: 'Sarah Jenkins', location: 'Dubai Headquarters (EGC)', status: 'Occupied', budgetedFTE: 1 },
+      { id: 'POS-EK-103', title: 'Captain B777 (Command)', grade: 11, department: 'Flight Operations', division: 'Flight Deck Crew', reportsTo: 'POS-EK-100', reportsToTitle: 'Chief Pilot Operations', currentOccupantId: null, currentOccupantName: null, location: 'Dubai Headquarters (EGC)', status: 'Vacant', budgetedFTE: 1 },
+      { id: 'POS-EK-201', title: 'Airport Services Duty Manager', grade: 7, department: 'Airport Operations', division: 'Terminal 3 Operations', reportsTo: 'POS-EK-200', reportsToTitle: 'Terminal Operations Lead', currentOccupantId: 'EK-62914', currentOccupantName: 'Farhan Saeed', location: 'Dubai International (DXB T3)', status: 'Occupied', budgetedFTE: 1 },
+      { id: 'POS-EK-301', title: 'Revenue Management Specialist', grade: 7, department: 'Commercial', division: 'Network Revenue Optimization', reportsTo: 'POS-EK-300', reportsToTitle: 'VP Commercial Strategy', currentOccupantId: 'EK-50192', currentOccupantName: 'David Chen', location: 'Emirates Group Headquarters', status: 'Occupied', budgetedFTE: 1 },
+      { id: 'POS-EK-303', title: 'Global Key Account Manager', grade: 9, department: 'Commercial', division: 'Corporate Sales', reportsTo: 'POS-EK-300', reportsToTitle: 'VP Commercial Strategy', currentOccupantId: null, currentOccupantName: null, location: 'Emirates Group Headquarters', status: 'Vacant', budgetedFTE: 1 },
+      { id: 'POS-EK-402', title: 'Base Maintenance Project Manager', grade: 10, department: 'Engineering', division: 'Heavy Maintenance', reportsTo: 'POS-EK-400', reportsToTitle: 'VP Engineering', currentOccupantId: null, currentOccupantName: null, location: 'Emirates Engineering Centre', status: 'Vacant', budgetedFTE: 1 },
+      { id: 'POS-EK-501', title: 'HR Business Partner - Cabin Crew', grade: 8, department: 'HR', division: 'HR Operations', reportsTo: 'POS-EK-500', reportsToTitle: 'SVP HR Operations', currentOccupantId: null, currentOccupantName: null, location: 'Emirates Group Headquarters', status: 'Vacant', budgetedFTE: 1 }
+    ];
+  }
+
   const possibleRulePaths = [
     path.resolve(process.cwd(), 'data', 'validation_rules.json'),
     path.resolve(__dirname, '..', '..', 'data', 'validation_rules.json'),
+    path.resolve(__dirname, '..', 'data', 'validation_rules.json'),
     path.resolve(__dirname, 'data', 'validation_rules.json')
   ];
 
@@ -51,6 +66,16 @@ export function createExpressApp() {
         console.error('Failed reading rules at', p, err);
       }
     }
+  }
+
+  if (rules.length === 0) {
+    rules = [
+      { id: 'RULE-01', code: 'JUSTIFICATION_LENGTH', name: 'Minimum Justification Rigor', description: 'Business justification must contain at least 15 characters.', severity: 'CRITICAL_BLOCKER', applicableRequestTypes: ['Lateral Transfer', 'Promotion', 'New Position', 'End of Service', 'Position Deletion'], field: 'businessJustification', minChars: 15 },
+      { id: 'RULE-02A', code: 'LATERAL_GRADE_EQUALITY', name: 'Lateral Transfer Grade Consistency', description: 'Target position grade must strictly match current grade.', severity: 'CRITICAL_BLOCKER', applicableRequestTypes: ['Lateral Transfer'], field: 'targetGrade', condition: 'targetGrade == currentGrade' },
+      { id: 'RULE-02B', code: 'PROMOTION_GRADE_INCREASE', name: 'Promotion Grade Ascension', description: 'Target grade must be strictly higher than current employee grade.', severity: 'CRITICAL_BLOCKER', applicableRequestTypes: ['Promotion'], field: 'targetGrade', condition: 'targetGrade > currentGrade' },
+      { id: 'RULE-03', code: 'BUDGET_APPROVAL_REQUIRED', name: 'Budgetary Authorization Enforcement', description: 'New Position and Promotions strictly require verified budget approval.', severity: 'CRITICAL_BLOCKER', applicableRequestTypes: ['New Position', 'Promotion'], field: 'hasBudgetApproval', condition: 'hasBudgetApproval == true' },
+      { id: 'RULE-04', code: 'EMPLOYEE_IDENTIFIER_REQUIRED', name: 'Valid Emirates Group Employee Identification', description: 'Transfers and promotions strictly require a valid employee ID.', severity: 'CRITICAL_BLOCKER', applicableRequestTypes: ['Lateral Transfer', 'Promotion', 'End of Service'], field: 'employeeId' }
+    ];
   }
 
   // API Route 1: Smart Pre-Submission Rule Engine

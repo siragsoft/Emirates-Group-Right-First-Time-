@@ -14,6 +14,26 @@ export default function App() {
   const [lang, setLang] = useState<'en' | 'ar'>('en');
   const [isAssistantOpen, setIsAssistantOpen] = useState(false);
   const [selectedRequestId, setSelectedRequestId] = useState<string | null>(null);
+  const [pendingCount, setPendingCount] = useState<number>(15);
+
+  const refreshPendingCount = async () => {
+    try {
+      const res = await fetch('/api/requests');
+      if (res.ok) {
+        const list = await res.json();
+        const active = list.filter(
+          (r: any) => r.status !== 'Approved' && r.status !== 'Express Lane Synced'
+        ).length;
+        setPendingCount(active);
+      }
+    } catch {
+      // ignore network errors during background badge sync
+    }
+  };
+
+  useEffect(() => {
+    refreshPendingCount();
+  }, []);
 
   const t = lang === 'ar' ? translations.ar : translations.en;
 
@@ -30,6 +50,7 @@ export default function App() {
   const handleSubmitted = (newReqId: string) => {
     setSelectedRequestId(newReqId);
     setActiveTab('tracking');
+    refreshPendingCount();
     showToast(
       lang === 'ar'
         ? `تم إنشاء المعاملة ${newReqId} بنجاح واجتياز كافة فحوصات التحقق المسبق!`
@@ -76,6 +97,7 @@ export default function App() {
         lang={lang}
         onLangToggle={handleLangToggle}
         onOpenAssistant={() => setIsAssistantOpen(true)}
+        pendingCount={pendingCount}
       />
 
       {/* Persona Context Banner */}
@@ -114,6 +136,7 @@ export default function App() {
             lang={lang}
             selectedRequestId={selectedRequestId}
             onSelectRequest={setSelectedRequestId}
+            onRefreshNeeded={refreshPendingCount}
           />
         )}
 

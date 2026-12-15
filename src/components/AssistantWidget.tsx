@@ -16,14 +16,17 @@ export const AssistantWidget: React.FC<AssistantWidgetProps> = ({
   onNavigateToRequest
 }) => {
   const isAr = lang === 'ar';
+  const getWelcomeText = (l: 'en' | 'ar') =>
+    l === 'ar'
+      ? 'مرحباً بك في المساعد الذكي لمجموعة الإمارات لطلبات التعيين والنقل (Right First Time). كيف يمكنني مساعدتك في تدقيق القواعد أو تتبع حالة طلباتك اليوم؟'
+      : 'Welcome to the Emirates Group Right First Time (P2P) Assistant. Ask me to track in-flight requests, verify grade parity rules, or analyze risk attribution.';
+
   const [messages, setMessages] = useState<AssistantMessage[]>([
     {
       id: 'msg-init-1',
       sender: 'assistant',
-      text: isAr
-        ? 'مرحباً بك في المساعد الذكي لمجموعة الإمارات لطلبات التعيين والنقل (Right First Time). كيف يمكنني مساعدتك في تدقيق القواعد أو تتبع حالة طلباتك اليوم؟'
-        : 'Welcome to the Emirates Group Right First Time (P2P) Assistant. Ask me to track in-flight requests, verify grade parity rules, or analyze risk attribution.',
-      language: isAr ? 'ar' : 'en',
+      text: getWelcomeText(lang),
+      language: lang,
       timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
     }
   ]);
@@ -31,6 +34,15 @@ export const AssistantWidget: React.FC<AssistantWidgetProps> = ({
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    setMessages(prev => {
+      if (prev.length === 1 && prev[0].id === 'msg-init-1') {
+        return [{ ...prev[0], text: getWelcomeText(lang), language: lang }];
+      }
+      return prev;
+    });
+  }, [lang]);
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });

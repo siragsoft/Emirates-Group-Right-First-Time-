@@ -57,6 +57,7 @@ export const InFlightTracker: React.FC<InFlightTrackerProps> = ({
 
   // Multi-Selection State for Bulk Actions (HR Mode)
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
+  const [heatmapRefreshKey, setHeatmapRefreshKey] = useState(0);
   const [bulkModal, setBulkModal] = useState<{
     isOpen: boolean;
     action: 'Batch Approve' | 'Flag for Review';
@@ -168,6 +169,7 @@ export const InFlightTracker: React.FC<InFlightTrackerProps> = ({
       if (res.ok) {
         setBulkModal({ isOpen: false, action: 'Batch Approve' });
         setSelectedIds([]);
+        setHeatmapRefreshKey(k => k + 1);
         await fetchRequests();
         if (onRefreshNeeded) onRefreshNeeded();
       }
@@ -222,6 +224,7 @@ export const InFlightTracker: React.FC<InFlightTrackerProps> = ({
 
       if (res.ok) {
         setActionModal({ isOpen: false, req: null, actionType: 'Accept' });
+        setHeatmapRefreshKey(k => k + 1);
         await fetchRequests();
         if (onRefreshNeeded) onRefreshNeeded();
       }
@@ -250,6 +253,7 @@ export const InFlightTracker: React.FC<InFlightTrackerProps> = ({
           lang={lang}
           selectedDepartment={deptFilter}
           onSelectDepartmentFilter={dept => setDeptFilter(dept)}
+          refreshKey={heatmapRefreshKey}
         />
       )}
 
@@ -719,6 +723,7 @@ export const InFlightTracker: React.FC<InFlightTrackerProps> = ({
                     autoExpressLaneEligible={activeRequest.riskPrediction.autoExpressLaneEligible}
                     predictedCycleDays={activeRequest.riskPrediction.predictedCycleDays}
                     compact={false}
+                    lang={lang}
                   />
                 </div>
               )}

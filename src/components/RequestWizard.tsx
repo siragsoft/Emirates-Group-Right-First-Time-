@@ -604,7 +604,9 @@ export const RequestWizard: React.FC<RequestWizardProps> = ({ onSubmitted, lang 
                       </span>
                     )
                   ) : (
-                    <span className="text-xs text-slate-500 font-mono">G{targetGrade} Targeted</span>
+                    <span className="text-xs text-slate-500 font-mono">
+                      {isAr ? `الدرجة المستهدفة G${targetGrade}` : `G${targetGrade} Targeted`}
+                    </span>
                   )}
                 </div>
               </div>
@@ -627,7 +629,9 @@ export const RequestWizard: React.FC<RequestWizardProps> = ({ onSubmitted, lang 
                 <label className="text-xs font-bold uppercase tracking-wider text-slate-700">
                   {t.step4Title}
                 </label>
-                <span className="text-[11px] text-slate-400">Rule-03: Mandatory for New & Promo</span>
+                <span className="text-[11px] text-slate-400">
+                  {isAr ? 'القاعدة 03: إلزامي للجديد والترقية' : 'Rule-03: Mandatory for New & Promo'}
+                </span>
               </div>
 
               <div className="p-3 rounded-lg border border-slate-200 bg-slate-50/60">
@@ -691,7 +695,9 @@ export const RequestWizard: React.FC<RequestWizardProps> = ({ onSubmitted, lang 
                   {t.step5Title}
                 </label>
                 <div className="flex items-center gap-2">
-                  <span className="text-[11px] text-slate-400">Rule-01: Min 15 chars</span>
+                  <span className="text-[11px] text-slate-400">
+                    {isAr ? 'القاعدة 01: ١٥ حرفاً على الأقل' : 'Rule-01: Min 15 chars'}
+                  </span>
                   <span
                     className={`font-mono text-xs font-bold px-2 py-0.5 rounded ${
                       businessJustification.trim().length >= 15
@@ -699,7 +705,7 @@ export const RequestWizard: React.FC<RequestWizardProps> = ({ onSubmitted, lang 
                         : 'text-red-700 bg-red-50 border border-red-200'
                     }`}
                   >
-                    {businessJustification.trim().length} / 15 chars
+                    {businessJustification.trim().length} / 15 {isAr ? 'حرف' : 'chars'}
                   </span>
                 </div>
               </div>
@@ -850,7 +856,7 @@ export const RequestWizard: React.FC<RequestWizardProps> = ({ onSubmitted, lang 
               <div className="p-2.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-900 text-xs">
                 <div className="font-semibold flex items-center gap-1">
                   <Info className="w-3.5 h-3.5" />
-                  <span>Advisory Notice:</span>
+                  <span>{isAr ? 'تنبيه استشاري:' : 'Advisory Notice:'}</span>
                 </div>
                 <ul className="list-disc list-inside mt-1 space-y-0.5 text-[11px]">
                   {validation.warnings.map((w, i) => (
@@ -867,9 +873,11 @@ export const RequestWizard: React.FC<RequestWizardProps> = ({ onSubmitted, lang 
               <div>
                 <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
                   <Sparkles className="w-4 h-4 text-[#BA9653]" />
-                  <span>In-Flight Risk Classifier Preview</span>
+                  <span>{t.riskClassifierPreview}</span>
                 </h3>
-                <p className="text-[11px] text-slate-400">XGBoost / LightGBM Predictive Inference</p>
+                <p className="text-[11px] text-slate-400">
+                  {isAr ? 'الاستنتاج التنبؤي لـ XGBoost / LightGBM' : 'XGBoost / LightGBM Predictive Inference'}
+                </p>
               </div>
               {loadingRisk && (
                 <RefreshCw className="w-3.5 h-3.5 text-slate-400 animate-spin" />
@@ -886,6 +894,7 @@ export const RequestWizard: React.FC<RequestWizardProps> = ({ onSubmitted, lang 
                 autoExpressLaneEligible={riskPreview.autoExpressLaneEligible}
                 predictedCycleDays={riskPreview.predictedCycleDays}
                 compact={false}
+                lang={lang}
               />
             )}
           </div>

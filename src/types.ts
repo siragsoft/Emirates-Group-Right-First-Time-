@@ -162,6 +162,32 @@ export interface QuantifiedRecommendation {
   status: 'Active Rule Deployed' | 'Recommended Automation' | 'Policy Review Needed';
 }
 
+export interface MonthlyProcessTrend {
+  month: string;
+  label: string;
+  totalCases: number;
+  ftrRate: number;
+  returnRate: number;
+  avgCycleDays: number;
+  expressLaneCount: number;
+}
+
+export interface RequestTypeAnalytics {
+  requestType: string;
+  totalCases: number;
+  ftrRate: number;
+  returnRate: number;
+  avgCycleDays: number;
+  expressCount: number;
+}
+
+export interface CycleTimeComparisonItem {
+  category: string;
+  legacyDays: number;
+  rftDays: number;
+  savedDays: number;
+}
+
 export interface ProcessAnalytics {
   summary: {
     totalCases: number;
@@ -182,6 +208,9 @@ export interface ProcessAnalytics {
     topReturnReason: string;
   }[];
   quantifiedRecommendations: QuantifiedRecommendation[];
+  monthlyTrends: MonthlyProcessTrend[];
+  requestTypeStats: RequestTypeAnalytics[];
+  cycleTimeComparison: CycleTimeComparisonItem[];
 }
 
 export interface AuditLogEntry {
