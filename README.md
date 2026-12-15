@@ -22,12 +22,12 @@ The intended outcome is fewer avoidable request returns, clearer accountability,
 |---|---|
 | Smart request validation | Deterministic rule checks in code |
 | Risk indication | Deterministic heuristic simulator; **not** a trained ML model |
-| SHAP-style explanations | Illustrative feature attributions; **not** SHAP values from a trained model |
+| Risk explanation | Deterministic fixed-rule contributions; **not** SHAP values or calibrated probabilities |
 | Process mining | Generated synthetic event log and simulated distributions |
 | Audit trail | In-memory demo log; not durable or tamper-proof |
 | Requests and workflow state | In-memory demo data; persistence is not configured |
 | Gemini assistant | Optional integration in code; requires a configured `GEMINI_API_KEY` and runtime verification |
-| ERP / HRIS integration | Not implemented; any ERP-like labels or handoffs are simulated |
+| ERP / HRIS integration | Not implemented; no live connection or data exchange is performed |
 | Production security | Production authentication, authorization, and enterprise controls are not established |
 
 Treat every score, percentage, process metric, and sample case as illustrative unless independently validated against an approved dataset.
