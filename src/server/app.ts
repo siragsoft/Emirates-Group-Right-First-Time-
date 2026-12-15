@@ -245,7 +245,7 @@ export function createExpressApp() {
           trackingNumber,
           actor: 'P2P Express Lane Orchestrator',
           actorRole: 'System Rule Engine',
-          actionType: 'EXPRESS_LANE_ROUTED',
+          actionType: 'EXPRESS_LANE_RECOMMENDED',
           details: 'Case meets the demo heuristic for an Express Lane recommendation. Human review is still required; no ERP handoff is performed.',
           metadata: {
             returnRisk: riskPrediction.returnRisk,
