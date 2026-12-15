@@ -106,7 +106,7 @@ export const inMemoryRequests: P2PRequest[] = [
     trackingNumber: 'P2P-EK-2026-0105',
     requestType: 'Lateral Transfer',
     title: 'Express Lane Transfer: Elena Rostova Reliability Lead',
-    status: 'Express Lane Synced',
+    status: 'In HR Ops Review',
     currentStepOwner: 'HR Operations (Human Review Required)',
     department: 'Engineering',
     targetDepartment: 'Engineering',
