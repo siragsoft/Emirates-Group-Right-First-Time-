@@ -147,7 +147,7 @@ export default function App() {
           title={lang === 'ar' ? 'فتح المساعد الذكي' : 'Open Bilingual Assistant'}
         >
           <Sparkles className="w-4 h-4" />
-          <span>{lang === 'ar' ? 'المساعد الذكي' : 'Emirates AI Assistant'}</span>
+          <span>{lang === 'ar' ? 'المساعد الذكي' : 'RFT Assistant'}</span>
         </button>
       )}
 
