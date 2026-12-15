@@ -417,7 +417,7 @@ export const InFlightTracker: React.FC<InFlightTrackerProps> = ({
                 className="px-3 py-1.5 text-xs font-bold text-white bg-emerald-700 hover:bg-emerald-800 disabled:opacity-40 disabled:cursor-not-allowed rounded-lg shadow-xs transition-colors flex items-center gap-1.5 cursor-pointer"
               >
                 <CheckCircle2 className="w-3.5 h-3.5" />
-                <span>{isAr ? 'اعتماد جماعي (ERP Sync)' : 'Batch Approve'}</span>
+                <span>{isAr ? 'اعتماد جماعي (عرض تجريبي)' : 'Batch Approve'}</span>
               </button>
 
               <button
@@ -434,7 +434,7 @@ export const InFlightTracker: React.FC<InFlightTrackerProps> = ({
         )}
       </div>
 
-      {/* Main 2-Column Split: Case List (5 cols) & Deep Dive + SHAP (7 cols) */}
+      {/* Main 2-Column Split: Case List (5 cols) & Deep Dive + Rule Review (7 cols) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Case List Column */}
         <div className="lg:col-span-5 space-y-3">
