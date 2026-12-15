@@ -554,7 +554,8 @@ export function createExpressApp() {
           dataClass: 'Synthetic demonstration records; not Emirates operational data.',
           scoringMethod: 'Deterministic heuristic rules; not a trained or calibrated predictive model.',
           integrations: 'No live HR, ERP, finance, or identity integration. Handoffs are simulated.',
-          persistence: 'In-memory demo state; not durable or tamper-evident audit storage.'
+          persistence: 'In-memory demo state; not durable or tamper-evident audit storage.',
+          accessControl: 'Persona switcher is a UI demonstration only; no server-side authentication or role-based authorization is implemented.'
         },
         auditEvents
       });
