@@ -191,10 +191,9 @@ export function createExpressApp() {
       });
 
       const isExpress = riskPrediction.autoExpressLaneEligible;
-      const status = isExpress ? 'Express Lane Synced' : 'In HR Ops Review';
-      const currentStepOwner = isExpress
-        ? 'Simulated ERP Handoff (Demo)'
-        : 'HR Operations (Initial Triage)';
+      // Express-lane eligibility is a recommendation only; every case remains subject to human review.
+      const status = 'In HR Ops Review';
+      const currentStepOwner = 'HR Operations (Human Review Required)';
 
       const newRequest: P2PRequest = {
         id,
@@ -247,7 +246,7 @@ export function createExpressApp() {
           actor: 'P2P Express Lane Orchestrator',
           actorRole: 'System Rule Engine',
           actionType: 'EXPRESS_LANE_ROUTED',
-          details: 'Zero-discrepancy intra-department lateral transfer routed to Express Lane. Simulated ERP handoff for demonstration only; no live Emirates ERP connection.',
+          details: 'Case meets the demo heuristic for an Express Lane recommendation. Human review is still required; no ERP handoff is performed.',
           metadata: {
             returnRisk: riskPrediction.returnRisk,
             delayRisk: riskPrediction.delayRisk
@@ -289,7 +288,7 @@ export function createExpressApp() {
       } else if (action === 'Approve') {
         auditActionType = 'HR_OPS_APPROVED';
         request.status = 'Approved';
-        request.currentStepOwner = 'ERP Position Synced';
+        request.currentStepOwner = 'Approved by Human Reviewer (Demo; no ERP sync)';
       } else if (action === 'Return') {
         auditActionType = 'RETURNED_TO_MANAGER';
         request.status = 'Returned to Manager';
@@ -298,7 +297,7 @@ export function createExpressApp() {
         auditActionType = 'HITL_ACCEPTED_RECOMMENDATION';
         if (request.riskPrediction?.autoExpressLaneEligible) {
           request.status = 'Express Lane Synced';
-          request.currentStepOwner = 'ERP Core Synced';
+          request.currentStepOwner = 'Awaiting authorized human review (Demo)';
         }
       }
 
@@ -340,7 +339,7 @@ export function createExpressApp() {
 
         if (action === 'Batch Approve') {
           reqItem.status = 'Approved';
-          reqItem.currentStepOwner = 'ERP Position Synced';
+          reqItem.currentStepOwner = 'Approved by Human Reviewer (Demo; no ERP sync)';
           reqItem.lastUpdatedAt = timestamp;
           reqItem.hitlActionTaken = {
             action: 'Approve',
@@ -356,7 +355,7 @@ export function createExpressApp() {
             actor: actor || 'HR Operations Bulk Gate',
             actorRole: 'HR Operations',
             actionType: 'HR_OPS_APPROVED',
-            details: `Bulk Approved: Request ${reqItem.trackingNumber} fast-tracked for direct ERP synchronization. Rationale: ${reason || 'Low-risk compliance verified.'}`,
+            details: `Human reviewer approved request ${reqItem.trackingNumber} in the demonstration workflow. No ERP synchronization is performed. Rationale: ${reason || 'Reviewer recorded approval.'}`,
             metadata: {
               returnRisk: reqItem.riskPrediction?.returnRisk,
               delayRisk: reqItem.riskPrediction?.delayRisk
