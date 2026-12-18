@@ -806,8 +806,8 @@ export const InFlightTracker: React.FC<InFlightTrackerProps> = ({
               />
               <p className="text-[11px] text-slate-400 mt-1">
                 {isAr
-                  ? 'سيتم تسجيل هذه العملية كمدخل منفصل في سجل التدقيق غير القابل للتعديل لكل معاملة على حدة.'
-                  : 'An immutable compliance audit record will be registered for every individual request in this batch.'}
+                  ? 'سيُسجّل حدث تجريبي لكل معاملة في ذاكرة التطبيق؛ ولا يُعد ذلك سجلاً دائماً أو غير قابل للتعديل.'
+                  : 'A prototype audit event is recorded for each request in application memory; it is not an immutable or durable ledger.'}
               </p>
             </div>
 
@@ -821,7 +821,7 @@ export const InFlightTracker: React.FC<InFlightTrackerProps> = ({
               </button>
               <button
                 type="button"
-                disabled={bulkSubmitting || !bulkReason.trim()}
+                disabled={bulkSubmitting || bulkReason.trim().length < 8}
                 onClick={handleExecuteBulkAction}
                 className="px-4 py-2 text-xs font-bold text-white bg-[#D71921] hover:bg-[#b5141b] rounded-lg transition-colors disabled:opacity-50 flex items-center gap-1.5 cursor-pointer"
               >
@@ -882,8 +882,8 @@ export const InFlightTracker: React.FC<InFlightTrackerProps> = ({
               />
               <p className="text-[11px] text-slate-400 mt-1">
                 {isAr
-                  ? 'يتم توثيق هذا القرار في سجل تدقيق مجموعة الإمارات مع الطابع الزمني واسم المشغل.'
-                  : 'This decision is logged to the immutable Emirates Group audit ledger with timestamp and identity.'}
+                  ? 'يُضاف القرار إلى سجل النموذج التجريبي مع الوقت واسم المشغّل المُدخل؛ وليس سجلاً معتمداً أو غير قابل للتعديل لدى Emirates.'
+                  : 'This decision is added to the prototype audit log with a timestamp and the supplied actor label; it is not an authenticated or immutable Emirates Group ledger.'}
               </p>
             </div>
 
@@ -897,7 +897,7 @@ export const InFlightTracker: React.FC<InFlightTrackerProps> = ({
               </button>
               <button
                 type="button"
-                disabled={actionSubmitting || !actionReason.trim()}
+                disabled={actionSubmitting || actionReason.trim().length < 8}
                 onClick={handleExecuteHitlAction}
                 className="px-4 py-2 text-xs font-bold text-white bg-[#D71921] hover:bg-[#b5141b] rounded-lg transition-colors disabled:opacity-50 flex items-center gap-1.5 cursor-pointer"
               >
