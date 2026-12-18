@@ -421,7 +421,7 @@ export const InFlightTracker: React.FC<InFlightTrackerProps> = ({
                 className="px-3 py-1.5 text-xs font-bold text-white bg-emerald-700 hover:bg-emerald-800 disabled:opacity-40 disabled:cursor-not-allowed rounded-lg shadow-xs transition-colors flex items-center gap-1.5 cursor-pointer"
               >
                 <CheckCircle2 className="w-3.5 h-3.5" />
-                <span>{isAr ? 'اعتماد جماعي (ERP Sync)' : 'Batch Approve'}</span>
+                <span>{isAr ? 'اعتماد جماعي تجريبي' : 'Batch Approve'}</span>
               </button>
 
               <button
@@ -603,7 +603,7 @@ export const InFlightTracker: React.FC<InFlightTrackerProps> = ({
                       <button
                         onClick={() => handleOpenHitlModal(activeRequest, 'Approve')}
                         className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-[#D71921] hover:bg-[#b5141b] text-white transition-colors flex items-center gap-1 shadow-xs cursor-pointer"
-                        title={isAr ? 'اعتماد نهائي وتحديث نظام ERP' : 'Direct final ERP sync approval'}
+                        title={isAr ? 'تسجيل الاعتماد البشري؛ التكامل الخارجي غير مفعّل' : 'Record human approval; external integration is not enabled'}
                       >
                         <CheckCircle2 className="w-3.5 h-3.5" />
                         <span>{isAr ? 'اعتماد نهائي' : 'Approve'}</span>
