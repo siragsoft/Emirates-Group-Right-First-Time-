@@ -306,11 +306,11 @@ export const RequestWizard: React.FC<RequestWizardProps> = ({ onSubmitted, lang 
           <div>
             <div className="flex items-center gap-2">
               <span className="text-xs font-bold uppercase tracking-wider text-[#D71921]">
-                {isAr ? 'محرك قواعد التدقيق المسبق لمجموعة الإمارات' : 'Emirates Group RFT Rule Engine'}
+                {isAr ? 'محرك التحقق المسبق التجريبي' : 'Right First Time Demo Rule Engine'}
               </span>
               <span className="text-slate-300">·</span>
               <span className="text-xs text-slate-500 font-medium">
-                {isAr ? 'التحقق المسبق الفوري نشط' : 'Pre-Submission Validation Active'}
+                {isAr ? 'بيانات اصطناعية · لا يوجد ربط مباشر بأنظمة Emirates' : 'Synthetic data · No live Emirates systems connection'}
               </span>
             </div>
             <h2 className="text-lg font-bold text-slate-900 mt-0.5">
