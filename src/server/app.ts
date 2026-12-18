@@ -5,7 +5,7 @@ import { fileURLToPath } from 'url';
 import { runPreValidation } from './preValidator.js';
 import { predictRisk } from './riskEngine.js';
 import { loadAndAnalyzeEventLog } from './processMining.js';
-import { inMemoryAuditLog, inMemoryRequests, logAuditEntry } from './auditLog.js';
+import { inMemoryAuditLog, inMemoryRequests, logAuditEntry, verifyAuditChain } from './auditLog.js';
 import { handleAssistantChat } from './assistant.js';
 import { P2PRequest, OrgPosition, ValidationRule } from '../types.js';
 
