@@ -269,7 +269,7 @@ export const InFlightTracker: React.FC<InFlightTrackerProps> = ({
               <span className="text-xs text-slate-500 font-medium">
                 {isAr
                   ? 'رادار المخاطر التنبؤي وحوكمة القرار البشري والإجراءات الجماعية'
-                  : 'XGBoost/LightGBM Risk Radar & High-Throughput Bulk Operations'}
+                  : 'Heuristic Risk Indicator & Human Review Queue'}
               </span>
             </div>
             <h2 className="text-lg font-bold text-slate-900 mt-0.5">
@@ -277,8 +277,8 @@ export const InFlightTracker: React.FC<InFlightTrackerProps> = ({
             </h2>
             <p className="text-xs text-slate-500 mt-1 max-w-2xl">
               {isAr
-                ? 'مراقبة حية ودقيقة لطلبات تعيين ونقل الأشخاص والمناصب. يقوم مصنفان بتحديد احتمالية الإرجاع وخطر التأخير مع تفكيك أسباب الخطر (SHAP).'
-                : 'Continuous monitoring of active Position-to-Person requests. ML classifiers calculate Return Risk and Delay Risk with additive SHAP explanations and high-throughput bulk actions.'}
+                ? 'مراقبة تجريبية لطلبات شغل الوظائف والتنقلات. تعرض مؤشرات إرشادية للمخاطر مع توضيح عواملها، ويبقى القرار النهائي للمراجع البشري.'
+                : 'Prototype monitoring of Position-to-Person requests. A deterministic heuristic simulator provides illustrative risk scores and factor explanations; authorized human reviewers retain decision control.'}
             </p>
           </div>
 
@@ -438,7 +438,7 @@ export const InFlightTracker: React.FC<InFlightTrackerProps> = ({
         )}
       </div>
 
-      {/* Main 2-Column Split: Case List (5 cols) & Deep Dive + SHAP (7 cols) */}
+      {/* Main 2-Column Split: Case List (5 cols) & Risk Review (7 cols) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Case List Column */}
         <div className="lg:col-span-5 space-y-3">
@@ -548,7 +548,7 @@ export const InFlightTracker: React.FC<InFlightTrackerProps> = ({
           </div>
         </div>
 
-        {/* Right Column: Case Deep Dive & Tree SHAP Inspection & HITL Actions */}
+        {/* Right Column: Case Review & Human-in-the-Loop Actions */}
         <div className="lg:col-span-7 space-y-4">
           {activeRequest ? (
             <div className="p-6 rounded-xl border border-slate-200 bg-white space-y-5">
@@ -695,7 +695,7 @@ export const InFlightTracker: React.FC<InFlightTrackerProps> = ({
                 </p>
               </div>
 
-              {/* SHAP Waterfall Explainability Section */}
+              {/* Illustrative risk-factor contribution section */}
               {activeRequest.riskPrediction && (
                 <div className="pt-2 border-t border-slate-200">
                   <div className="mb-3">
@@ -703,8 +703,8 @@ export const InFlightTracker: React.FC<InFlightTrackerProps> = ({
                       <Activity className="w-4 h-4 text-[#D71921]" />
                       <span>
                         {isAr
-                          ? 'استنتاج مصنف XGBoost وتحليل أوزان SHAP التفصيلية'
-                          : 'XGBoost Classifier Risk Inference & SHAP Decomposition'}
+                          ? 'مؤشر المخاطر الإرشادي ومساهمات العوامل'
+                          : 'Heuristic Risk Indicator & Illustrative Factor Contributions'}
                       </span>
                     </h4>
                     <p className="text-[11px] text-slate-500">
@@ -748,7 +748,7 @@ export const InFlightTracker: React.FC<InFlightTrackerProps> = ({
             </div>
           ) : (
             <div className="p-12 text-center rounded-xl border border-slate-200 bg-white text-xs text-slate-500">
-              {isAr ? 'حدد طلباً من القائمة لعرض مؤشرات الخطر وتفاصيل SHAP' : 'Select an in-flight request to inspect its risk scores and SHAP explainability.'}
+              {isAr ? 'حدد طلباً من القائمة لعرض مؤشرات المخاطر ومساهمات العوامل' : 'Select a request to inspect its heuristic risk scores and illustrative factor contributions.'}
             </div>
           )}
         </div>
