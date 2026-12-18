@@ -867,7 +867,7 @@ export const RequestWizard: React.FC<RequestWizardProps> = ({ onSubmitted, lang 
             )}
           </div>
 
-          {/* Real-time In-Flight Risk Classifier & SHAP Simulation Card */}
+          {/* Real-time heuristic risk indicator card */}
           <div className="p-4 rounded-xl border border-slate-200 bg-white space-y-3">
             <div className="flex items-center justify-between">
               <div>
@@ -876,7 +876,7 @@ export const RequestWizard: React.FC<RequestWizardProps> = ({ onSubmitted, lang 
                   <span>{t.riskClassifierPreview}</span>
                 </h3>
                 <p className="text-[11px] text-slate-400">
-                  {isAr ? 'الاستنتاج التنبؤي لـ XGBoost / LightGBM' : 'XGBoost / LightGBM Predictive Inference'}
+                  {isAr ? 'مؤشر المخاطر الإرشادي' : 'Illustrative Heuristic Risk Indicator'}
                 </p>
               </div>
               {loadingRisk && (
