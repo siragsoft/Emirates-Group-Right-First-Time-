@@ -105,7 +105,7 @@ export const ShapWaterfall: React.FC<ShapWaterfallProps> = ({
               <span className="text-xs font-medium text-slate-600">{isAr ? 'حوكمة قياسية' : 'Standard Governance'}</span>
             )}
           </div>
-          <p className="text-[10px] text-slate-400 mt-1">XGBoost LightGBM v3.4</p>
+          <p className="text-[10px] text-slate-400 mt-1">Deterministic heuristic simulator</p>
         </div>
       </div>
 
@@ -122,14 +122,14 @@ export const ShapWaterfall: React.FC<ShapWaterfallProps> = ({
         </div>
       )}
 
-      {/* SHAP Feature Attribution Table / Waterfall */}
+      {{/* Illustrative heuristic feature-contribution table */}}
       <div>
         <div className="flex items-center justify-between mb-2">
           <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500">
-            {isAr ? 'أوزان شجرة SHAP التفسيرية (محددات مؤشر الخطر)' : 'Tree SHAP Feature Attributions (Classifier Weights)'}
+            {isAr ? 'مساهمات توضيحية في مؤشر المخاطر' : 'Illustrative Risk-Score Contributions'}
           </h4>
           <span className="text-[11px] text-slate-400 font-mono">
-            {isAr ? 'معادلات شابلي اللوغاريتمية' : 'Additive Shapley Log-Odds'}
+            {isAr ? 'نقاط تفسيرية وليست احتمالات أو SHAP محسوبة' : 'Illustrative score points, not probabilities or computed SHAP values'}
           </span>
         </div>
 
