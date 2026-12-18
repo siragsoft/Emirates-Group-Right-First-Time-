@@ -9,7 +9,7 @@ export const translations = {
     askAi: 'Ask AI',
     activePersona: 'Active Persona',
     managerDesc: 'Authorized to create P2P requests with real-time pre-submission verification',
-    hrDesc: 'Full governance authority for risk classifier overrides, process mining & ERP sync',
+    hrDesc: 'Governance authority for human review and risk overrides; external integrations are not enabled in this prototype',
     dubaiHQ: 'Dubai Head Office (EGC)',
     erpOnline: 'ERP Core Online',
 
