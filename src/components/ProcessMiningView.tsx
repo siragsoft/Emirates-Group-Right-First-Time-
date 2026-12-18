@@ -189,7 +189,7 @@ export const ProcessMiningView: React.FC<ProcessMiningViewProps> = ({ lang }) =>
             </h2>
             <p className="text-xs text-slate-500 mt-1 max-w-3xl">
               {isAr
-                ? 'تحليل تسلسل العمليات واكتشاف الاختناقات وحلقات الإرجاع المكررة بين المدراء والموارد البشرية، مع احتساب العائد الكمي من التدقيق المسبق.'
+                ? 'تحليل تجريبي لبيانات اصطناعية يوضح مسارات العمليات وحلقات الإرجاع والاختناقات المحتملة. المؤشرات ليست نتائج تشغيلية أو وفورات مالية مقاسة لدى Emirates.'
                 : 'Demonstration analytics over synthetic cases. Illustrates process trace variants, return loops, and potential interventions; figures are not measured Emirates operational results.'}
             </p>
           </div>
