@@ -5,7 +5,7 @@ import { fileURLToPath } from 'url';
 import { runPreValidation } from './preValidator.js';
 import { predictRisk } from './riskEngine.js';
 import { loadAndAnalyzeEventLog } from './processMining.js';
-import { inMemoryAuditLog, inMemoryRequests, logAuditEntry } from './auditLog.js';
+import { inMemoryAuditLog, inMemoryRequests, logAuditEntry, verifyAuditChain } from './auditLog.js';
 import { handleAssistantChat } from './assistant.js';
 import { P2PRequest, OrgPosition, ValidationRule } from '../types.js';
 
@@ -104,7 +104,7 @@ export function createExpressApp() {
     }
   });
 
-  // API Route 2: In-Flight Predictive Risk Engine & SHAP Explainability
+  // API Route 2: In-Flight Deterministic Heuristic Risk Simulator
   app.post('/api/predict-risk', (req, res) => {
     try {
       const risk = predictRisk(req.body);
@@ -112,14 +112,14 @@ export function createExpressApp() {
       logAuditEntry({
         caseId: req.body.caseId || 'INFERENCE-RUN',
         trackingNumber: req.body.trackingNumber || 'P2P-INFERENCE',
-        actor: 'XGBoost Risk Classifier v3.4',
+        actor: 'Deterministic Heuristic Risk Simulator',
         actorRole: 'AI Risk Engine',
         actionType: 'RISK_SCORING_COMPUTED',
         details: `Calculated Return Risk: ${risk.returnRisk}% | Delay Risk: ${risk.delayRisk}% | Tier: ${risk.riskTier}`,
         metadata: {
           returnRisk: risk.returnRisk,
           delayRisk: risk.delayRisk,
-          shapSummary: risk.shapValues.slice(0, 2).map(s => `${s.impact > 0 ? '+' : ''}${s.impact}% ${s.displayName}`).join(', ')
+          shapSummary: risk.shapValues.slice(0, 2).map(s => `${s.impact > 0 ? '+' : ''}${s.impact} illustrative score points: ${s.displayName}`).join(', ')
         }
       });
 
@@ -141,7 +141,17 @@ export function createExpressApp() {
     }
   });
 
-  // API Route 4: Immutable Audit Trail Log
+  // API Route 4: Prototype Audit Log Integrity Status
+  app.get('/api/audit-log/integrity', (_req, res) => {
+    try {
+      res.json(verifyAuditChain());
+    } catch (error: any) {
+      console.error('Error verifying audit chain:', error);
+      res.status(500).json({ error: error.message });
+    }
+  });
+
+  // API Route 5: Prototype Audit Trail Log
   app.get('/api/audit-log', (req, res) => {
     try {
       const { caseId, limit } = req.query;
@@ -216,9 +226,9 @@ export function createExpressApp() {
       });
 
       const isExpress = riskPrediction.autoExpressLaneEligible;
-      const status = isExpress ? 'Express Lane Synced' : 'In HR Ops Review';
+      const status = 'In HR Ops Review';
       const currentStepOwner = isExpress
-        ? 'ERP Core Synced'
+        ? 'Express Lane candidate — pending authorized human review'
         : 'HR Operations (Initial Triage)';
 
       const newRequest: P2PRequest = {
@@ -272,7 +282,7 @@ export function createExpressApp() {
           actor: 'P2P Express Lane Orchestrator',
           actorRole: 'System Rule Engine',
           actionType: 'EXPRESS_LANE_ROUTED',
-          details: 'Zero-discrepancy intra-department lateral transfer routed to Express Lane. Auto-synced to Emirates ERP Core.',
+          details: 'Zero-discrepancy intra-department lateral transfer identified as an Express Lane candidate. Human review and any external integration remain pending.',
           metadata: {
             returnRisk: riskPrediction.returnRisk,
             delayRisk: riskPrediction.delayRisk
@@ -293,6 +303,13 @@ export function createExpressApp() {
       const { id } = req.params;
       const { action, actor, reason } = req.body;
 
+      if (!['Accept', 'Override', 'Approve', 'Return'].includes(action)) {
+        return res.status(400).json({ error: 'Unsupported action. Allowed: Accept, Override, Approve, Return.' });
+      }
+      if (typeof reason !== 'string' || reason.trim().length < 8) {
+        return res.status(400).json({ error: 'A decision rationale of at least 8 characters is required.' });
+      }
+
       const request = inMemoryRequests.find(r => r.id === id);
       if (!request) {
         return res.status(404).json({ error: 'Request not found' });
@@ -301,7 +318,7 @@ export function createExpressApp() {
       request.hitlActionTaken = {
         action,
         actor: actor || 'HR Ops Specialist',
-        reason: reason || 'Review completed per standard operating procedure',
+        reason: reason.trim(),
         timestamp: new Date().toISOString()
       };
       request.lastUpdatedAt = new Date().toISOString();
@@ -314,7 +331,7 @@ export function createExpressApp() {
       } else if (action === 'Approve') {
         auditActionType = 'HR_OPS_APPROVED';
         request.status = 'Approved';
-        request.currentStepOwner = 'ERP Position Synced';
+        request.currentStepOwner = 'Human approval recorded — external integration pending';
       } else if (action === 'Return') {
         auditActionType = 'RETURNED_TO_MANAGER';
         request.status = 'Returned to Manager';
@@ -322,8 +339,8 @@ export function createExpressApp() {
       } else if (action === 'Accept') {
         auditActionType = 'HITL_ACCEPTED_RECOMMENDATION';
         if (request.riskPrediction?.autoExpressLaneEligible) {
-          request.status = 'Express Lane Synced';
-          request.currentStepOwner = 'ERP Core Synced';
+          request.status = 'In HR Ops Review';
+          request.currentStepOwner = 'Express Lane candidate — pending authorized human review';
         }
       }
 
@@ -352,25 +369,51 @@ export function createExpressApp() {
   app.post('/api/requests/bulk-action', (req, res) => {
     try {
       const { ids, action, actor, reason } = req.body;
-      if (!Array.isArray(ids) || ids.length === 0) {
-        return res.status(400).json({ error: 'ids array is required and must not be empty' });
+      if (!Array.isArray(ids) || ids.length === 0 || ids.length > 50) {
+        return res.status(400).json({ error: 'ids must contain between 1 and 50 request identifiers.' });
+      }
+      if (!['Batch Approve', 'Flag for Review'].includes(action)) {
+        return res.status(400).json({ error: 'Unsupported bulk action.' });
+      }
+      if (typeof reason !== 'string' || reason.trim().length < 8) {
+        return res.status(400).json({ error: 'A bulk decision rationale of at least 8 characters is required.' });
+      }
+
+      if (new Set(ids).size !== ids.length) {
+        return res.status(400).json({ error: 'Duplicate request identifiers are not allowed.' });
+      }
+      const selectedRequests = ids.map((id: string) => inMemoryRequests.find(r => r.id === id));
+      if (selectedRequests.some((item: P2PRequest | undefined) => !item)) {
+        return res.status(404).json({ error: 'One or more selected requests could not be found. No changes were applied.' });
+      }
+      const validRequests = selectedRequests as P2PRequest[];
+      if (action === 'Batch Approve') {
+        const notEligible = validRequests.filter(item =>
+          item.riskPrediction?.riskTier !== 'Low' ||
+          ['Approved', 'Rejected', 'Cancelled', 'Express Lane Synced'].includes(item.status)
+        );
+        if (notEligible.length > 0) {
+          return res.status(409).json({
+            error: 'Batch approval is restricted to eligible low-risk requests that have not reached a terminal status.',
+            blockedCount: notEligible.length,
+            blockedIds: notEligible.map(item => item.id)
+          });
+        }
       }
 
       const updatedRequests: P2PRequest[] = [];
       const timestamp = new Date().toISOString();
 
-      for (const id of ids) {
-        const reqItem = inMemoryRequests.find(r => r.id === id);
-        if (!reqItem) continue;
+      for (const reqItem of validRequests) {
 
         if (action === 'Batch Approve') {
           reqItem.status = 'Approved';
-          reqItem.currentStepOwner = 'ERP Position Synced';
+          reqItem.currentStepOwner = 'Human approval recorded — external integration pending';
           reqItem.lastUpdatedAt = timestamp;
           reqItem.hitlActionTaken = {
             action: 'Approve',
             actor: actor || 'HR Ops Specialist (Bulk)',
-            reason: reason || 'Bulk approved via low-risk high-throughput fast track',
+            reason: reason.trim(),
             timestamp
           };
           reqItem.auditTrailCount = (reqItem.auditTrailCount || 1) + 1;
@@ -381,7 +424,7 @@ export function createExpressApp() {
             actor: actor || 'HR Operations Bulk Gate',
             actorRole: 'HR Operations',
             actionType: 'HR_OPS_APPROVED',
-            details: `Bulk Approved: Request ${reqItem.trackingNumber} fast-tracked for direct ERP synchronization. Rationale: ${reason || 'Low-risk compliance verified.'}`,
+            details: `Bulk Approved: Request ${reqItem.trackingNumber} approved within the demonstration workflow; external integration is not configured. Rationale: ${reason.trim()}`,
             metadata: {
               returnRisk: reqItem.riskPrediction?.returnRisk,
               delayRisk: reqItem.riskPrediction?.delayRisk
@@ -393,7 +436,7 @@ export function createExpressApp() {
           reqItem.hitlActionTaken = {
             action: 'Override',
             actor: actor || 'HR Ops Specialist (Bulk)',
-            reason: reason || 'Bulk flagged for specialized HR and Compensation review',
+            reason: reason.trim(),
             timestamp
           };
           reqItem.auditTrailCount = (reqItem.auditTrailCount || 1) + 1;
@@ -404,7 +447,7 @@ export function createExpressApp() {
             actor: actor || 'HR Operations Bulk Gate',
             actorRole: 'HR Operations',
             actionType: 'HITL_OVERRIDE_FLAGGED',
-            details: `Bulk Flagged for Review: ${reqItem.trackingNumber} triaged into priority review docket. Rationale: ${reason || 'Elevated risk parameters flagged.'}`,
+            details: `Bulk Flagged for Review: ${reqItem.trackingNumber} triaged into priority review docket. Rationale: ${reason.trim()}`,
             metadata: {
               returnRisk: reqItem.riskPrediction?.returnRisk,
               delayRisk: reqItem.riskPrediction?.delayRisk

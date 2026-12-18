@@ -9,21 +9,19 @@ export interface RiskInferenceInput {
   hasBudgetApproval: boolean;
   businessJustification: string;
   hasAttachments?: boolean;
-  historicalReturnsRate?: number; // e.g. 0.25
+  historicalReturnsRate?: number; // reserved for a future validated model; unused in this simulator
 }
 
 /**
- * In-Memory XGBoost / LightGBM Classifier Simulator
- * Simulates trained gradient-boosted decision tree ensemble outputs,
- * calibrated probability sigmoids, and SHAP (SHapley Additive exPlanations)
- * tree-explainer feature attribution calculations.
+ * Deterministic Heuristic Risk Scoring Simulator
+ * Produces illustrative rule-based risk indicators and feature-contribution labels; these are not computed SHAP values.
+ * This is not a trained or calibrated machine-learning model; scores are not
+ * validated probabilities and must not be used as an automated employment decision.
  */
 export function predictRisk(input: RiskInferenceInput): RiskPrediction {
   const shapValues: ShapAttribution[] = [];
 
-  // Base priors from historical baseline training corpus (820 cases)
-  // Base log-odds for Return Risk: ~0.28 (28% prior return rate across company)
-  // Base log-odds for Delay Risk: ~0.35 (35% prior delay rate)
+  // Illustrative starting scores for the demonstration only; not learned from historical data.
   let rawReturnScore = 18; // base risk percentage
   let rawDelayScore = 22; // base risk percentage
 
@@ -46,7 +44,7 @@ export function predictRisk(input: RiskInferenceInput): RiskPrediction {
       value: `${input.originDepartment} → ${input.targetDepartment}`,
       impact: +32,
       impactType: 'increases_risk',
-      explanation: '+32% Return Risk: Transfer involves inter-departmental headcount release and receiving VP alignment.'
+      explanation: '+32 illustrative score points: Cross-department requests may require additional coordination.'
     });
   } else {
     shapValues.push({
@@ -55,7 +53,7 @@ export function predictRisk(input: RiskInferenceInput): RiskPrediction {
       value: input.originDepartment || 'Same Department',
       impact: -12,
       impactType: 'decreases_risk',
-      explanation: '-12% Return Risk: Intra-departmental placement retains reporting line continuity.'
+      explanation: '-12 illustrative score points: Same-department movement is treated as a lower-complexity pattern.'
     });
     rawReturnScore -= 12;
     rawDelayScore -= 8;
@@ -72,7 +70,7 @@ export function predictRisk(input: RiskInferenceInput): RiskPrediction {
       value: 'Pending / Unverified',
       impact: +38,
       impactType: 'increases_risk',
-      explanation: '+38% Return Risk: Historical models show 84% of unverified budget requests get returned by Finance.'
+      explanation: '+38 illustrative score points: Budget approval is missing for this request type; confirm the applicable policy.'
     });
   } else if (input.hasBudgetApproval) {
     rawReturnScore -= 15;
@@ -83,7 +81,7 @@ export function predictRisk(input: RiskInferenceInput): RiskPrediction {
       value: 'Verified by Finance',
       impact: -15,
       impactType: 'decreases_risk',
-      explanation: '-15% Return Risk: Headcount budget code is pre-validated against Corporate Finance database.'
+      explanation: '-15 illustrative score points: The request indicates budget approval; verify evidence in the customer system.'
     });
   }
 
@@ -98,7 +96,7 @@ export function predictRisk(input: RiskInferenceInput): RiskPrediction {
         value: `+${gradeDelta} Grade Levels`,
         impact: +28,
         impactType: 'increases_risk',
-        explanation: `+28% Risk: Promotion of +${gradeDelta} grades requires Senior VP Group HR & Comp Committee governance.`
+        explanation: `+28 illustrative score points: A larger grade change may require additional human policy review.`
       });
     } else if (gradeDelta === 1) {
       rawReturnScore -= 8;
@@ -109,7 +107,7 @@ export function predictRisk(input: RiskInferenceInput): RiskPrediction {
         value: '+1 Grade Level',
         impact: -8,
         impactType: 'decreases_risk',
-        explanation: '-8% Risk: Standard single grade step matches standard Emirates career progression pathways.'
+        explanation: '-8% Risk: A single-grade step is treated as a lower-risk pattern in this demonstration rule set.'
       });
     }
   } else if (input.requestType === 'Lateral Transfer') {
@@ -122,7 +120,7 @@ export function predictRisk(input: RiskInferenceInput): RiskPrediction {
         value: `Target G${targetG} vs Current G${currentG}`,
         impact: +45,
         impactType: 'increases_risk',
-        explanation: '+45% Risk: Lateral transfers with grade mismatch are rejected by HR screening within 48 hours.'
+        explanation: '+45% Risk: Grade mismatch is flagged for human review in this demonstration rule set.'
       });
     }
   }
@@ -138,7 +136,7 @@ export function predictRisk(input: RiskInferenceInput): RiskPrediction {
       value: `${justLen} characters`,
       impact: +16,
       impactType: 'increases_risk',
-      explanation: '+16% Risk: Brief justifications lack operational justification context needed for HR endorsement.'
+      explanation: '+16 illustrative score points: A brief justification may not provide enough context for human review.'
     });
   } else if (justLen >= 60) {
     rawReturnScore -= 10;
@@ -149,7 +147,7 @@ export function predictRisk(input: RiskInferenceInput): RiskPrediction {
       value: `${justLen} characters`,
       impact: -10,
       impactType: 'decreases_risk',
-      explanation: '-10% Risk: Detailed business justification significantly accelerates Line & HR reviewer buy-in.'
+      explanation: '-10% Risk: A more detailed justification receives a lower illustrative risk score.'
     });
   }
 
@@ -163,7 +161,7 @@ export function predictRisk(input: RiskInferenceInput): RiskPrediction {
       value: 'No attachments found',
       impact: +20,
       impactType: 'increases_risk',
-      explanation: '+20% Delay Risk: Requests missing position description or organogram trigger manual follow-up emails.'
+      explanation: '+20 illustrative score points: Missing supporting documents may require follow-up.'
     });
   }
 
@@ -178,11 +176,11 @@ export function predictRisk(input: RiskInferenceInput): RiskPrediction {
       value: 'Zero-Discrepancy Lateral',
       impact: -25,
       impactType: 'decreases_risk',
-      explanation: '-25% Risk: Qualifies for automated fast-track routing directly to HR Operations Finalizer.'
+      explanation: '-25% Risk: May be considered for expedited human review; no automatic approval is performed.'
     });
   }
 
-  // Clamp probabilities to [3%, 98%]
+  // Clamp illustrative heuristic scores to the display range; these are not calibrated probabilities.
   const returnRisk = Math.min(98, Math.max(3, Math.round(rawReturnScore)));
   const delayRisk = Math.min(98, Math.max(4, Math.round(rawDelayScore)));
   const compositeRiskScore = Math.round((returnRisk * 0.55) + (delayRisk * 0.45));
@@ -199,7 +197,7 @@ export function predictRisk(input: RiskInferenceInput): RiskPrediction {
   const autoExpressLaneEligible = isLateralSameDept && compositeRiskScore < 25;
 
   if (autoExpressLaneEligible) {
-    recommendedAction = 'Fast-Track Auto-Routing: Qualifies for Express Lane 1-day turnaround.';
+    recommendedAction = 'Candidate for expedited human review; turnaround is not guaranteed.';
   } else if (riskTier === 'High') {
     if (!input.hasBudgetApproval) {
       recommendedAction = 'Pre-Screening Hold: Secure Finance Headcount clearance before routing to HR Ops.';
@@ -212,7 +210,7 @@ export function predictRisk(input: RiskInferenceInput): RiskPrediction {
     recommendedAction = 'Proactive Attachment Reminder: Prompt manager to attach updated Job Description.';
   }
 
-  // Predicted cycle days based on risk score
+  // Illustrative cycle-time estimate derived from the heuristic score; not a service-level commitment.
   const predictedCycleDays = Number((1.5 + (compositeRiskScore / 100) * 8.5).toFixed(1));
 
   // Sort SHAP values by absolute impact descending
@@ -227,7 +225,7 @@ export function predictRisk(input: RiskInferenceInput): RiskPrediction {
     recommendedAction,
     autoExpressLaneEligible,
     predictedCycleDays,
-    confidence: 0.92
+    confidence: 0 // Not calibrated; retained as zero for API compatibility.
   };
 }
 

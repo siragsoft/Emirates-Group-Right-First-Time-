@@ -76,7 +76,7 @@ export const ProcessMiningView: React.FC<ProcessMiningViewProps> = ({ lang }) =>
         <p className="text-xs text-slate-500">
           {isAr
             ? 'جاري تحليل ٥،٤٥٣ حدثاً عبر ٨٢٠ معاملة سابقة...'
-            : 'Mining 5,453 synthetic process events across 820 cases...'}
+            : 'Mining 5,453 synthetic demonstration events across 820 cases...'}
         </p>
       </div>
     );
@@ -181,7 +181,7 @@ export const ProcessMiningView: React.FC<ProcessMiningViewProps> = ({ lang }) =>
               </span>
               <span className="text-slate-300">·</span>
               <span className="text-xs text-slate-500 font-medium">
-                {isAr ? 'تحليل سجل الأحداث (٥،٤٥٣ حدثاً عبر ٨٢٠ معاملة)' : 'Event Log Analysis (p2p_event_log.csv · 5,453 Events)'}
+                {isAr ? 'تحليل سجل أحداث اصطناعي (٥،٤٥٣ حدثاً عبر ٨٢٠ حالة تجريبية)' : 'Synthetic Event Log (5,453 demo events)'}
               </span>
             </div>
             <h2 className="text-lg font-bold text-slate-900 mt-0.5">
@@ -189,8 +189,8 @@ export const ProcessMiningView: React.FC<ProcessMiningViewProps> = ({ lang }) =>
             </h2>
             <p className="text-xs text-slate-500 mt-1 max-w-3xl">
               {isAr
-                ? 'تحليل تسلسل العمليات واكتشاف الاختناقات وحلقات الإرجاع المكررة بين المدراء والموارد البشرية، مع احتساب العائد الكمي من التدقيق المسبق.'
-                : 'Automated event correlation across 820 historical cases. Discovers process trace variants, ping-pong return loops between Line Managers and HR, and calculates quantified ROI interventions.'}
+                ? 'تحليل تجريبي لبيانات اصطناعية يوضح مسارات العمليات وحلقات الإرجاع والاختناقات المحتملة. المؤشرات ليست نتائج تشغيلية أو وفورات مالية مقاسة لدى Emirates.'
+                : 'Demonstration analytics over synthetic cases. Illustrates process trace variants, return loops, and potential interventions; figures are not measured Emirates operational results.'}
             </p>
           </div>
 
@@ -219,7 +219,7 @@ export const ProcessMiningView: React.FC<ProcessMiningViewProps> = ({ lang }) =>
               </span>
             </div>
             <p className="text-[11px] text-slate-400 mt-1 font-mono">
-              {isAr ? 'بيانات ١٢ شهراً لمجموعة الإمارات' : '12-month Emirates dataset'}
+              {isAr ? 'بيانات اصطناعية لأغراض العرض التجريبي' : 'Synthetic demonstration dataset'}
             </p>
           </div>
 
@@ -231,7 +231,7 @@ export const ProcessMiningView: React.FC<ProcessMiningViewProps> = ({ lang }) =>
               <span className="text-2xl font-bold font-mono tabular-nums text-slate-900">
                 {summary.firstTimeRightRate}%
               </span>
-              <span className="text-[11px] text-emerald-600 font-medium">+18.2% YoY</span>
+              <span className="text-[11px] text-emerald-600 font-medium">Illustrative demo</span>
             </div>
             <div className="w-full bg-slate-200 h-1.5 rounded-full mt-2 overflow-hidden">
               <div className="h-full bg-emerald-600" style={{ width: `${summary.firstTimeRightRate}%` }} />

@@ -1,0 +1,30 @@
+name: Prototype CI
+
+on:
+  push:
+    branches:
+      - main
+      - hardening/**
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+      - name: Install locked dependencies
+        run: bun install --frozen-lockfile
+      - name: TypeScript validation
+        run: bun run lint
+      - name: Audit chain tests
+        run: bun run test
+      - name: Production build
+        run: bun run build

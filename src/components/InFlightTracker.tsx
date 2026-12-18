@@ -192,8 +192,8 @@ export const InFlightTracker: React.FC<InFlightTrackerProps> = ({
         : 'Human Operator Override: Mitigating operational factors reviewed; risk flags bypassed under VP delegated authority.';
     } else if (actionType === 'Approve') {
       defaultReason = isAr
-        ? 'موافقة نهائية مباشرة: تم تدقيق المنصب والشخص لمزامنة تخطيط الموارد البشرية ERP'
-        : 'Direct Human Approval: Position and person attributes validated for ERP master synchronization.';
+        ? 'تم تسجيل الموافقة البشرية بعد مراجعة الطلب؛ الربط مع الأنظمة الخارجية غير مفعّل في النموذج.'
+        : 'Human approval recorded after reviewing the request; external system integration is not configured.';
     } else if (actionType === 'Return') {
       defaultReason = isAr
         ? 'إرجاع للتعديل: متطلبات الدرجة الوظيفية أو الميزانية تستوجب تصحيح مدير الخط المباشر'
@@ -269,7 +269,7 @@ export const InFlightTracker: React.FC<InFlightTrackerProps> = ({
               <span className="text-xs text-slate-500 font-medium">
                 {isAr
                   ? 'رادار المخاطر التنبؤي وحوكمة القرار البشري والإجراءات الجماعية'
-                  : 'XGBoost/LightGBM Risk Radar & High-Throughput Bulk Operations'}
+                  : 'Heuristic Risk Indicator & Human Review Queue'}
               </span>
             </div>
             <h2 className="text-lg font-bold text-slate-900 mt-0.5">
@@ -277,8 +277,8 @@ export const InFlightTracker: React.FC<InFlightTrackerProps> = ({
             </h2>
             <p className="text-xs text-slate-500 mt-1 max-w-2xl">
               {isAr
-                ? 'مراقبة حية ودقيقة لطلبات تعيين ونقل الأشخاص والمناصب. يقوم مصنفان بتحديد احتمالية الإرجاع وخطر التأخير مع تفكيك أسباب الخطر (SHAP).'
-                : 'Continuous monitoring of active Position-to-Person requests. ML classifiers calculate Return Risk and Delay Risk with additive SHAP explanations and high-throughput bulk actions.'}
+                ? 'مراقبة تجريبية لطلبات شغل الوظائف والتنقلات. تعرض مؤشرات إرشادية للمخاطر مع توضيح عواملها، ويبقى القرار النهائي للمراجع البشري.'
+                : 'Prototype monitoring of Position-to-Person requests. A deterministic heuristic simulator provides illustrative risk scores and factor explanations; authorized human reviewers retain decision control.'}
             </p>
           </div>
 
@@ -421,7 +421,7 @@ export const InFlightTracker: React.FC<InFlightTrackerProps> = ({
                 className="px-3 py-1.5 text-xs font-bold text-white bg-emerald-700 hover:bg-emerald-800 disabled:opacity-40 disabled:cursor-not-allowed rounded-lg shadow-xs transition-colors flex items-center gap-1.5 cursor-pointer"
               >
                 <CheckCircle2 className="w-3.5 h-3.5" />
-                <span>{isAr ? 'اعتماد جماعي (ERP Sync)' : 'Batch Approve'}</span>
+                <span>{isAr ? 'اعتماد جماعي تجريبي' : 'Batch Approve'}</span>
               </button>
 
               <button
@@ -438,7 +438,7 @@ export const InFlightTracker: React.FC<InFlightTrackerProps> = ({
         )}
       </div>
 
-      {/* Main 2-Column Split: Case List (5 cols) & Deep Dive + SHAP (7 cols) */}
+      {/* Main 2-Column Split: Case List (5 cols) & Risk Review (7 cols) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Case List Column */}
         <div className="lg:col-span-5 space-y-3">
@@ -548,7 +548,7 @@ export const InFlightTracker: React.FC<InFlightTrackerProps> = ({
           </div>
         </div>
 
-        {/* Right Column: Case Deep Dive & Tree SHAP Inspection & HITL Actions */}
+        {/* Right Column: Case Review & Human-in-the-Loop Actions */}
         <div className="lg:col-span-7 space-y-4">
           {activeRequest ? (
             <div className="p-6 rounded-xl border border-slate-200 bg-white space-y-5">
@@ -603,7 +603,7 @@ export const InFlightTracker: React.FC<InFlightTrackerProps> = ({
                       <button
                         onClick={() => handleOpenHitlModal(activeRequest, 'Approve')}
                         className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-[#D71921] hover:bg-[#b5141b] text-white transition-colors flex items-center gap-1 shadow-xs cursor-pointer"
-                        title={isAr ? 'اعتماد نهائي وتحديث نظام ERP' : 'Direct final ERP sync approval'}
+                        title={isAr ? 'تسجيل الاعتماد البشري؛ التكامل الخارجي غير مفعّل' : 'Record human approval; external integration is not enabled'}
                       >
                         <CheckCircle2 className="w-3.5 h-3.5" />
                         <span>{isAr ? 'اعتماد نهائي' : 'Approve'}</span>
@@ -695,7 +695,7 @@ export const InFlightTracker: React.FC<InFlightTrackerProps> = ({
                 </p>
               </div>
 
-              {/* SHAP Waterfall Explainability Section */}
+              {/* Illustrative risk-factor contribution section */}
               {activeRequest.riskPrediction && (
                 <div className="pt-2 border-t border-slate-200">
                   <div className="mb-3">
@@ -703,8 +703,8 @@ export const InFlightTracker: React.FC<InFlightTrackerProps> = ({
                       <Activity className="w-4 h-4 text-[#D71921]" />
                       <span>
                         {isAr
-                          ? 'استنتاج مصنف XGBoost وتحليل أوزان SHAP التفصيلية'
-                          : 'XGBoost Classifier Risk Inference & SHAP Decomposition'}
+                          ? 'مؤشر المخاطر الإرشادي ومساهمات العوامل'
+                          : 'Heuristic Risk Indicator & Illustrative Factor Contributions'}
                       </span>
                     </h4>
                     <p className="text-[11px] text-slate-500">
@@ -748,7 +748,7 @@ export const InFlightTracker: React.FC<InFlightTrackerProps> = ({
             </div>
           ) : (
             <div className="p-12 text-center rounded-xl border border-slate-200 bg-white text-xs text-slate-500">
-              {isAr ? 'حدد طلباً من القائمة لعرض مؤشرات الخطر وتفاصيل SHAP' : 'Select an in-flight request to inspect its risk scores and SHAP explainability.'}
+              {isAr ? 'حدد طلباً من القائمة لعرض مؤشرات المخاطر ومساهمات العوامل' : 'Select a request to inspect its heuristic risk scores and illustrative factor contributions.'}
             </div>
           )}
         </div>
@@ -806,8 +806,8 @@ export const InFlightTracker: React.FC<InFlightTrackerProps> = ({
               />
               <p className="text-[11px] text-slate-400 mt-1">
                 {isAr
-                  ? 'سيتم تسجيل هذه العملية كمدخل منفصل في سجل التدقيق غير القابل للتعديل لكل معاملة على حدة.'
-                  : 'An immutable compliance audit record will be registered for every individual request in this batch.'}
+                  ? 'سيُسجّل حدث تجريبي لكل معاملة في ذاكرة التطبيق؛ ولا يُعد ذلك سجلاً دائماً أو غير قابل للتعديل.'
+                  : 'A prototype audit event is recorded for each request in application memory; it is not an immutable or durable ledger.'}
               </p>
             </div>
 
@@ -821,7 +821,7 @@ export const InFlightTracker: React.FC<InFlightTrackerProps> = ({
               </button>
               <button
                 type="button"
-                disabled={bulkSubmitting || !bulkReason.trim()}
+                disabled={bulkSubmitting || bulkReason.trim().length < 8}
                 onClick={handleExecuteBulkAction}
                 className="px-4 py-2 text-xs font-bold text-white bg-[#D71921] hover:bg-[#b5141b] rounded-lg transition-colors disabled:opacity-50 flex items-center gap-1.5 cursor-pointer"
               >
@@ -882,8 +882,8 @@ export const InFlightTracker: React.FC<InFlightTrackerProps> = ({
               />
               <p className="text-[11px] text-slate-400 mt-1">
                 {isAr
-                  ? 'يتم توثيق هذا القرار في سجل تدقيق مجموعة الإمارات مع الطابع الزمني واسم المشغل.'
-                  : 'This decision is logged to the immutable Emirates Group audit ledger with timestamp and identity.'}
+                  ? 'يُضاف القرار إلى سجل النموذج التجريبي مع الوقت واسم المشغّل المُدخل؛ وليس سجلاً معتمداً أو غير قابل للتعديل لدى Emirates.'
+                  : 'This decision is added to the prototype audit log with a timestamp and the supplied actor label; it is not an authenticated or immutable Emirates Group ledger.'}
               </p>
             </div>
 
@@ -897,7 +897,7 @@ export const InFlightTracker: React.FC<InFlightTrackerProps> = ({
               </button>
               <button
                 type="button"
-                disabled={actionSubmitting || !actionReason.trim()}
+                disabled={actionSubmitting || actionReason.trim().length < 8}
                 onClick={handleExecuteHitlAction}
                 className="px-4 py-2 text-xs font-bold text-white bg-[#D71921] hover:bg-[#b5141b] rounded-lg transition-colors disabled:opacity-50 flex items-center gap-1.5 cursor-pointer"
               >

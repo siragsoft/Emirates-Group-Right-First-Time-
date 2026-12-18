@@ -22,14 +22,21 @@ export const AuditTrailView: React.FC<AuditTrailViewProps> = ({ lang }) => {
   const [loading, setLoading] = useState(false);
   const [search, setSearch] = useState('');
   const [actionFilter, setActionFilter] = useState('all');
+  const [integrity, setIntegrity] = useState<{ valid: boolean; algorithm: string; entriesChecked: number; durable: boolean; immutable: boolean } | null>(null);
 
   const fetchLogs = async () => {
     try {
       setLoading(true);
-      const res = await fetch('/api/audit-log');
+      const [res, integrityRes] = await Promise.all([
+        fetch('/api/audit-log'),
+        fetch('/api/audit-log/integrity')
+      ]);
       if (res.ok) {
         const data: AuditLogEntry[] = await res.json();
         setLogs(data);
+      }
+      if (integrityRes.ok) {
+        setIntegrity(await integrityRes.json());
       }
     } catch (err) {
       console.error('Failed to load audit logs', err);
@@ -82,7 +89,7 @@ export const AuditTrailView: React.FC<AuditTrailViewProps> = ({ lang }) => {
               </span>
               <span className="text-slate-300">·</span>
               <span className="text-xs text-slate-500 font-medium">
-                {isAr ? 'سجل غير قابل للتعديل (Immutable Ledger)' : 'Immutable Ledger'}
+                {isAr ? 'سجل تدقيق تجريبي (Prototype Audit Log)' : 'Prototype Audit Log'}
               </span>
             </div>
             <h2 className="text-lg font-bold text-slate-900 mt-0.5">
@@ -90,9 +97,15 @@ export const AuditTrailView: React.FC<AuditTrailViewProps> = ({ lang }) => {
             </h2>
             <p className="text-xs text-slate-500 mt-1 max-w-2xl">
               {isAr
-                ? 'سجل تدقيق زمني مشفر لكل فحص لقواعد ما قبل الإرسال، واستنتاج لتسجيل درجات SHAP، وتجاوز قرارات الحوكمة البشرية.'
-                : 'Cryptographically timestamped audit log of every pre-submission rule check, XGBoost SHAP scoring inference, and Human-in-the-Loop decision override.'}
+                ? 'سجل تجريبي لأحداث التحقق المسبق وتقدير المخاطر وقرارات الإنسان. تُحفظ الأحداث في ذاكرة التطبيق حالياً ولا يثبت هذا النموذج عدم قابليتها للتعديل تشفيرياً.'
+                : 'Prototype audit events for pre-submission checks, illustrative risk scoring, and Human-in-the-Loop decisions. Events are held in application memory and are not cryptographically immutable.'}
             </p>
+          </div>
+
+          <div className={`mt-3 inline-flex flex-wrap items-center gap-2 rounded-lg border px-3 py-2 text-[11px] font-semibold ${integrity?.valid ? 'border-emerald-200 bg-emerald-50 text-emerald-800' : 'border-amber-200 bg-amber-50 text-amber-800'}`}>
+            <span>{integrity?.valid ? (isAr ? 'سلسلة البصمات سليمة' : 'Hash chain verified') : (isAr ? 'تعذر التحقق من سلسلة البصمات' : 'Hash chain not verified')}</span>
+            <span className="font-normal">· {integrity?.algorithm ?? 'SHA-256'} · {integrity?.entriesChecked ?? 0} {isAr ? 'حدث' : 'events'}</span>
+            <span className="font-normal">· {isAr ? 'ذاكرة مؤقتة؛ ليست دائمة أو غير قابلة للتعديل' : 'In-memory; not durable or immutable'}</span>
           </div>
 
           <div className="flex items-center gap-2 shrink-0 self-start sm:self-auto">
@@ -153,7 +166,7 @@ export const AuditTrailView: React.FC<AuditTrailViewProps> = ({ lang }) => {
       <div className="p-6 rounded-xl border border-slate-200 bg-white space-y-4">
         <div className="flex items-center justify-between text-xs text-slate-500 font-medium">
           <span>{isAr ? `عرض ${filteredLogs.length} حدث مسجل` : `Displaying ${filteredLogs.length} recorded events`}</span>
-          <span>{isAr ? 'معيار الأمان: متوافق مع ISO 27001 و GDPR' : 'Security Standard: ISO 27001 / GDPR Compliant'}</span>
+          <span>{isAr ? 'نموذج تجريبي · لا ندّعي شهادة ISO 27001 أو اعتماد GDPR' : 'Prototype only · No ISO 27001 / GDPR certification claim'}</span>
         </div>
 
         <div className="space-y-3">
@@ -212,12 +225,12 @@ export const AuditTrailView: React.FC<AuditTrailViewProps> = ({ lang }) => {
                   <div className="pl-6 flex flex-wrap items-center gap-2 pt-1 text-[11px] font-mono">
                     {log.metadata.returnRisk != null && (
                       <span className="px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200">
-                        ReturnRisk: {log.metadata.returnRisk}%
+                        Return-risk score: {log.metadata.returnRisk}/100
                       </span>
                     )}
                     {log.metadata.delayRisk != null && (
                       <span className="px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200">
-                        DelayRisk: {log.metadata.delayRisk}%
+                        Delay-risk score: {log.metadata.delayRisk}/100
                       </span>
                     )}
                     {log.metadata.rulesTriggered && (
@@ -227,7 +240,7 @@ export const AuditTrailView: React.FC<AuditTrailViewProps> = ({ lang }) => {
                     )}
                     {log.metadata.shapSummary && (
                       <span className="px-1.5 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200">
-                        SHAP: {log.metadata.shapSummary}
+                        Illustrative factors: {log.metadata.shapSummary}
                       </span>
                     )}
                   </div>

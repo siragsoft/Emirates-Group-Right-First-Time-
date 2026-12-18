@@ -9,7 +9,7 @@ export const translations = {
     askAi: 'Ask AI',
     activePersona: 'Active Persona',
     managerDesc: 'Authorized to create P2P requests with real-time pre-submission verification',
-    hrDesc: 'Full governance authority for risk classifier overrides, process mining & ERP sync',
+    hrDesc: 'Governance authority for human review and risk overrides; external integrations are not enabled in this prototype',
     dubaiHQ: 'Dubai Head Office (EGC)',
     erpOnline: 'ERP Core Online',
 
@@ -56,7 +56,7 @@ export const translations = {
 
     // In-Flight Tracker
     inFlightTitle: 'In-Flight Predictive Risk Tracker',
-    inFlightSubtitle: 'Continuous monitoring of active Position-to-Person requests with tree SHAP feature decomposition, human-in-the-loop governance, and bulk actions.',
+    inFlightSubtitle: 'Continuous monitoring of active Position-to-Person requests with illustrative risk-score explanations, human-in-the-loop governance, and bulk actions.',
     searchPlaceholder: 'Search case #, employee name, title...',
     allDepts: 'All Departments',
     allTiers: 'All Risk Tiers',
@@ -77,7 +77,7 @@ export const translations = {
     returnBtn: 'Return',
     originOccupant: 'ORIGIN OCCUPANT & ROLE',
     targetAssignment: 'TARGET ASSIGNMENT',
-    treeShapTitle: 'Tree SHAP Feature Attributions (Classifier Weights)',
+    treeShapTitle: 'Illustrative Risk-Score Contributions',
     humanDecisionTitle: 'Recorded Human Decision',
     confirmBulkTitle: 'Confirm Bulk Action',
     confirmHitlTitle: 'Human-in-the-Loop Decision',
@@ -104,7 +104,7 @@ export const translations = {
 
     // Audit Trail
     auditTitle: 'Comprehensive System & AI Audit Trail',
-    auditSubtitle: 'Cryptographically timestamped audit log of every pre-submission rule check, XGBoost SHAP scoring inference, and Human-in-the-Loop decision override.',
+    auditSubtitle: 'Prototype audit events for pre-submission rule checks, illustrative risk scoring, and Human-in-the-Loop decisions. Events are stored in application memory.',
     exportJson: 'Export Audit JSON'
   },
   ar: {
@@ -164,7 +164,7 @@ export const translations = {
 
     // In-Flight Tracker
     inFlightTitle: 'متتبع المخاطر التنبؤية للطلبات قيد التنفيذ',
-    inFlightSubtitle: 'مراقبة حية للطلبات النشطة مع تفكيك أسباب المخاطر (SHAP) وحوكمة القرارات البشرية والعمليات الجماعية عالية الكفاءة.',
+    inFlightSubtitle: 'مراقبة تجريبية للطلبات النشطة مع توضيح إرشادي لمساهمات مؤشر المخاطر وحوكمة القرارات البشرية.',
     searchPlaceholder: 'ابحث برقم المعاملة، اسم الموظف، المسمى...',
     allDepts: 'كافة الإدارات',
     allTiers: 'كافة مستويات الخطورة',
@@ -185,7 +185,7 @@ export const translations = {
     returnBtn: 'إرجاع للمدير',
     originOccupant: 'شاغل الوظيفة والمنصب الحالي',
     targetAssignment: 'المنصب والتعيين المستهدف',
-    treeShapTitle: 'أوزان شجرة SHAP التفسيرية (محددات القرار)',
+    treeShapTitle: 'مساهمات توضيحية في مؤشر المخاطر',
     humanDecisionTitle: 'القرار البشري المسجل',
     confirmBulkTitle: 'تأكيد العملية الجماعية',
     confirmHitlTitle: 'قرار المشغل البشري المعتمد',
@@ -212,7 +212,7 @@ export const translations = {
 
     // Audit Trail
     auditTitle: 'سجل التدقيق الشامل والامتثال للذكاء الاصطناعي',
-    auditSubtitle: 'سجل تدقيق مشفر وغير قابل للتعديل يوثق كل تدقيق للقواعد، واستنتاج لمصنف XGBoost، وتجاوز للقرارات البشرية.',
+    auditSubtitle: 'سجل أحداث تجريبي لفحوص القواعد ومؤشرات المخاطر وقرارات الإنسان؛ تُحفظ الأحداث في ذاكرة التطبيق.',
     exportJson: 'تصدير سجل التدقيق (JSON)'
   }
 };
