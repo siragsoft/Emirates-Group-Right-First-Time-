@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { AuditLogEntry, P2PRequest } from '../types.js';
 import { evaluateRequestRisk } from './riskEngine.js';
 
@@ -310,7 +311,8 @@ for (const req of inMemoryRequests) {
   req.riskPrediction = evaluateRequestRisk(req);
 }
 
-// In-Memory Immutable Audit Trail
+// In-memory prototype audit log with a verifiable SHA-256 hash chain.
+// This detects accidental or unauthorized edits within the running process, but it is not durable or tamper-proof.
 export const inMemoryAuditLog: AuditLogEntry[] = [
   {
     id: 'AUD-9901',
@@ -330,14 +332,14 @@ export const inMemoryAuditLog: AuditLogEntry[] = [
     timestamp: '2026-10-12T09:14:55Z',
     caseId: 'REQ-2026-108',
     trackingNumber: 'P2P-EK-2026-0108',
-    actor: 'XGBoost Risk Classifier v3.4',
+    actor: 'Prototype Heuristic Risk Engine',
     actorRole: 'AI Risk Engine',
     actionType: 'RISK_SCORING_COMPUTED',
-    details: 'Calculated Return Risk: 28% | Delay Risk: 38% | Risk Tier: Low. Top SHAP: Standard Command progression (-15%), Grade Jump +2 (+28%).',
+    details: 'Illustrative heuristic scores recorded for demonstration only. Feature contributions are rule explanations, not calibrated probabilities or computed SHAP values.',
     metadata: {
       returnRisk: 28,
       delayRisk: 38,
-      shapSummary: '+28% Substantial Grade Jump (> +2), -15% Headcount Budget Authorization'
+      shapSummary: 'Illustrative rule contributions only; not computed SHAP values.'
     }
   },
   {
@@ -386,7 +388,7 @@ export const inMemoryAuditLog: AuditLogEntry[] = [
     actor: 'P2P Express Lane Orchestrator',
     actorRole: 'System Rule Engine',
     actionType: 'EXPRESS_LANE_ROUTED',
-    details: 'Zero-discrepancy intra-department lateral transfer routed to Express Lane. Auto-synced to Emirates ERP Core within 10 hours.',
+    details: 'Synthetic demonstration event: request identified as an expedited-review candidate. No external ERP synchronization is configured.',
     metadata: {
       returnRisk: 12,
       delayRisk: 8
@@ -394,12 +396,86 @@ export const inMemoryAuditLog: AuditLogEntry[] = [
   }
 ];
 
-export function logAuditEntry(entry: Omit<AuditLogEntry, 'id' | 'timestamp'>): AuditLogEntry {
+const AUDIT_CHAIN_GENESIS = 'GENESIS';
+let auditSequence = 0;
+let auditChainHead = AUDIT_CHAIN_GENESIS;
+
+function getAuditHashPayload(entry: AuditLogEntry) {
+  return {
+    id: entry.id,
+    timestamp: entry.timestamp,
+    caseId: entry.caseId,
+    trackingNumber: entry.trackingNumber,
+    actor: entry.actor,
+    actorRole: entry.actorRole,
+    actionType: entry.actionType,
+    details: entry.details,
+    metadata: entry.metadata ?? null,
+    sequence: entry.sequence,
+    previousHash: entry.previousHash
+  };
+}
+
+function calculateAuditHash(entry: AuditLogEntry): string {
+  return createHash('sha256')
+    .update(JSON.stringify(getAuditHashPayload(entry)))
+    .digest('hex');
+}
+
+// Give the bundled synthetic seed events a deterministic chain when the module loads.
+for (const entry of inMemoryAuditLog) {
+  auditSequence += 1;
+  entry.sequence = auditSequence;
+  entry.previousHash = auditChainHead;
+  entry.entryHash = calculateAuditHash(entry);
+  auditChainHead = entry.entryHash;
+}
+
+export function verifyAuditChain() {
+  const ordered = [...inMemoryAuditLog].sort((a, b) => (a.sequence ?? 0) - (b.sequence ?? 0));
+  let expectedPreviousHash = AUDIT_CHAIN_GENESIS;
+  let expectedSequence = 1;
+  let firstInvalidEntry: string | null = null;
+
+  for (const entry of ordered) {
+    if (
+      entry.sequence !== expectedSequence ||
+      entry.previousHash !== expectedPreviousHash ||
+      !entry.entryHash ||
+      calculateAuditHash(entry) !== entry.entryHash
+    ) {
+      firstInvalidEntry = entry.id;
+      break;
+    }
+    expectedPreviousHash = entry.entryHash;
+    expectedSequence += 1;
+  }
+
+  return {
+    valid: firstInvalidEntry === null,
+    algorithm: 'SHA-256',
+    storage: 'in-memory',
+    tamperEvident: true,
+    durable: false,
+    immutable: false,
+    entriesChecked: ordered.length,
+    latestSequence: ordered.length ? ordered[ordered.length - 1].sequence ?? 0 : 0,
+    latestHash: ordered.length ? ordered[ordered.length - 1].entryHash ?? null : null,
+    firstInvalidEntry
+  };
+}
+
+export function logAuditEntry(entry: Omit<AuditLogEntry, 'id' | 'timestamp' | 'sequence' | 'previousHash' | 'entryHash'>): AuditLogEntry {
+  auditSequence += 1;
   const newEntry: AuditLogEntry = {
     ...entry,
-    id: `AUD-${Date.now().toString().slice(-4)}${Math.floor(Math.random() * 90 + 10)}`,
-    timestamp: new Date().toISOString()
+    id: `AUD-${auditSequence}-${Date.now()}`,
+    timestamp: new Date().toISOString(),
+    sequence: auditSequence,
+    previousHash: auditChainHead
   };
+  newEntry.entryHash = calculateAuditHash(newEntry);
+  auditChainHead = newEntry.entryHash;
   inMemoryAuditLog.unshift(newEntry);
   return newEntry;
 }
