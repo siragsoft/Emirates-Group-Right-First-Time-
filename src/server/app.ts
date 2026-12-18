@@ -141,7 +141,17 @@ export function createExpressApp() {
     }
   });
 
-  // API Route 4: Immutable Audit Trail Log
+  // API Route 4: Prototype Audit Log Integrity Status
+  app.get('/api/audit-log/integrity', (_req, res) => {
+    try {
+      res.json(verifyAuditChain());
+    } catch (error: any) {
+      console.error('Error verifying audit chain:', error);
+      res.status(500).json({ error: error.message });
+    }
+  });
+
+  // API Route 5: Prototype Audit Trail Log
   app.get('/api/audit-log', (req, res) => {
     try {
       const { caseId, limit } = req.query;
