@@ -104,7 +104,7 @@ export function createExpressApp() {
     }
   });
 
-  // API Route 2: In-Flight Predictive Risk Engine & SHAP Explainability
+  // API Route 2: In-Flight Deterministic Heuristic Risk Simulator
   app.post('/api/predict-risk', (req, res) => {
     try {
       const risk = predictRisk(req.body);
@@ -112,14 +112,14 @@ export function createExpressApp() {
       logAuditEntry({
         caseId: req.body.caseId || 'INFERENCE-RUN',
         trackingNumber: req.body.trackingNumber || 'P2P-INFERENCE',
-        actor: 'XGBoost Risk Classifier v3.4',
+        actor: 'Deterministic Heuristic Risk Simulator',
         actorRole: 'AI Risk Engine',
         actionType: 'RISK_SCORING_COMPUTED',
         details: `Calculated Return Risk: ${risk.returnRisk}% | Delay Risk: ${risk.delayRisk}% | Tier: ${risk.riskTier}`,
         metadata: {
           returnRisk: risk.returnRisk,
           delayRisk: risk.delayRisk,
-          shapSummary: risk.shapValues.slice(0, 2).map(s => `${s.impact > 0 ? '+' : ''}${s.impact}% ${s.displayName}`).join(', ')
+          illustrativeContributions: risk.shapValues.slice(0, 2).map(s => `${s.impact > 0 ? '+' : ''}${s.impact} score points: ${s.displayName}`).join(', ')
         }
       });
 
@@ -226,9 +226,9 @@ export function createExpressApp() {
       });
 
       const isExpress = riskPrediction.autoExpressLaneEligible;
-      const status = isExpress ? 'Express Lane Synced' : 'In HR Ops Review';
+      const status = 'In HR Ops Review';
       const currentStepOwner = isExpress
-        ? 'ERP Core Synced'
+        ? 'Express Lane candidate — pending authorized human review'
         : 'HR Operations (Initial Triage)';
 
       const newRequest: P2PRequest = {
