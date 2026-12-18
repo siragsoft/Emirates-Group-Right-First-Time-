@@ -21,15 +21,22 @@ export const AuditTrailView: React.FC<AuditTrailViewProps> = ({ lang }) => {
   const [logs, setLogs] = useState<AuditLogEntry[]>([]);
   const [loading, setLoading] = useState(false);
   const [search, setSearch] = useState('');
-  const [actionFilter, setActionFilter] = useState('all');\n  const [integrity, setIntegrity] = useState<{ valid: boolean; algorithm: string; entriesChecked: number; durable: boolean; immutable: boolean } | null>(null);
+  const [actionFilter, setActionFilter] = useState('all');
+  const [integrity, setIntegrity] = useState<{ valid: boolean; algorithm: string; entriesChecked: number; durable: boolean; immutable: boolean } | null>(null);
 
   const fetchLogs = async () => {
     try {
       setLoading(true);
-      const res = await fetch('/api/audit-log');
+      const [res, integrityRes] = await Promise.all([
+        fetch('/api/audit-log'),
+        fetch('/api/audit-log/integrity')
+      ]);
       if (res.ok) {
         const data: AuditLogEntry[] = await res.json();
         setLogs(data);
+      }
+      if (integrityRes.ok) {
+        setIntegrity(await integrityRes.json());
       }
     } catch (err) {
       console.error('Failed to load audit logs', err);
