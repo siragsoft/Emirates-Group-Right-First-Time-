@@ -369,12 +369,32 @@ export function createExpressApp() {
         return res.status(400).json({ error: 'A bulk decision rationale of at least 8 characters is required.' });
       }
 
+      if (new Set(ids).size !== ids.length) {
+        return res.status(400).json({ error: 'Duplicate request identifiers are not allowed.' });
+      }
+      const selectedRequests = ids.map((id: string) => inMemoryRequests.find(r => r.id === id));
+      if (selectedRequests.some((item: P2PRequest | undefined) => !item)) {
+        return res.status(404).json({ error: 'One or more selected requests could not be found. No changes were applied.' });
+      }
+      const validRequests = selectedRequests as P2PRequest[];
+      if (action === 'Batch Approve') {
+        const notEligible = validRequests.filter(item =>
+          item.riskPrediction?.riskTier !== 'Low' ||
+          ['Approved', 'Rejected', 'Cancelled', 'Express Lane Synced'].includes(item.status)
+        );
+        if (notEligible.length > 0) {
+          return res.status(409).json({
+            error: 'Batch approval is restricted to eligible low-risk requests that have not reached a terminal status.',
+            blockedCount: notEligible.length,
+            blockedIds: notEligible.map(item => item.id)
+          });
+        }
+      }
+
       const updatedRequests: P2PRequest[] = [];
       const timestamp = new Date().toISOString();
 
-      for (const id of ids) {
-        const reqItem = inMemoryRequests.find(r => r.id === id);
-        if (!reqItem) continue;
+      for (const reqItem of validRequests) {
 
         if (action === 'Batch Approve') {
           reqItem.status = 'Approved';
@@ -383,7 +403,7 @@ export function createExpressApp() {
           reqItem.hitlActionTaken = {
             action: 'Approve',
             actor: actor || 'HR Ops Specialist (Bulk)',
-            reason: reason || 'Bulk approved via low-risk high-throughput fast track',
+            reason: reason.trim(),
             timestamp
           };
           reqItem.auditTrailCount = (reqItem.auditTrailCount || 1) + 1;
@@ -394,7 +414,7 @@ export function createExpressApp() {
             actor: actor || 'HR Operations Bulk Gate',
             actorRole: 'HR Operations',
             actionType: 'HR_OPS_APPROVED',
-            details: `Bulk Approved: Request ${reqItem.trackingNumber} approved within the demonstration workflow; external integration is not configured. Rationale: ${reason || 'Low-risk compliance verified.'}`,
+            details: `Bulk Approved: Request ${reqItem.trackingNumber} approved within the demonstration workflow; external integration is not configured. Rationale: ${reason.trim()}`,
             metadata: {
               returnRisk: reqItem.riskPrediction?.returnRisk,
               delayRisk: reqItem.riskPrediction?.delayRisk
@@ -406,7 +426,7 @@ export function createExpressApp() {
           reqItem.hitlActionTaken = {
             action: 'Override',
             actor: actor || 'HR Ops Specialist (Bulk)',
-            reason: reason || 'Bulk flagged for specialized HR and Compensation review',
+            reason: reason.trim(),
             timestamp
           };
           reqItem.auditTrailCount = (reqItem.auditTrailCount || 1) + 1;
@@ -417,7 +437,7 @@ export function createExpressApp() {
             actor: actor || 'HR Operations Bulk Gate',
             actorRole: 'HR Operations',
             actionType: 'HITL_OVERRIDE_FLAGGED',
-            details: `Bulk Flagged for Review: ${reqItem.trackingNumber} triaged into priority review docket. Rationale: ${reason || 'Elevated risk parameters flagged.'}`,
+            details: `Bulk Flagged for Review: ${reqItem.trackingNumber} triaged into priority review docket. Rationale: ${reason.trim()}`,
             metadata: {
               returnRisk: reqItem.riskPrediction?.returnRisk,
               delayRisk: reqItem.riskPrediction?.delayRisk
