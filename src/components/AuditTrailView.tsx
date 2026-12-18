@@ -240,7 +240,7 @@ export const AuditTrailView: React.FC<AuditTrailViewProps> = ({ lang }) => {
                     )}
                     {log.metadata.shapSummary && (
                       <span className="px-1.5 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200">
-                        SHAP: {log.metadata.shapSummary}
+                        Illustrative factors: {log.metadata.shapSummary}
                       </span>
                     )}
                   </div>
