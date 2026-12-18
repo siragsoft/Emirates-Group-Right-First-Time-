@@ -21,7 +21,7 @@ export const AuditTrailView: React.FC<AuditTrailViewProps> = ({ lang }) => {
   const [logs, setLogs] = useState<AuditLogEntry[]>([]);
   const [loading, setLoading] = useState(false);
   const [search, setSearch] = useState('');
-  const [actionFilter, setActionFilter] = useState('all');
+  const [actionFilter, setActionFilter] = useState('all');\n  const [integrity, setIntegrity] = useState<{ valid: boolean; algorithm: string; entriesChecked: number; durable: boolean; immutable: boolean } | null>(null);
 
   const fetchLogs = async () => {
     try {
@@ -93,6 +93,12 @@ export const AuditTrailView: React.FC<AuditTrailViewProps> = ({ lang }) => {
                 ? 'سجل تجريبي لأحداث التحقق المسبق وتقدير المخاطر وقرارات الإنسان. تُحفظ الأحداث في ذاكرة التطبيق حالياً ولا يثبت هذا النموذج عدم قابليتها للتعديل تشفيرياً.'
                 : 'Prototype audit events for pre-submission checks, illustrative risk scoring, and Human-in-the-Loop decisions. Events are held in application memory and are not cryptographically immutable.'}
             </p>
+          </div>
+
+          <div className={`mt-3 inline-flex flex-wrap items-center gap-2 rounded-lg border px-3 py-2 text-[11px] font-semibold ${integrity?.valid ? 'border-emerald-200 bg-emerald-50 text-emerald-800' : 'border-amber-200 bg-amber-50 text-amber-800'}`}>
+            <span>{integrity?.valid ? (isAr ? 'سلسلة البصمات سليمة' : 'Hash chain verified') : (isAr ? 'تعذر التحقق من سلسلة البصمات' : 'Hash chain not verified')}</span>
+            <span className="font-normal">· {integrity?.algorithm ?? 'SHA-256'} · {integrity?.entriesChecked ?? 0} {isAr ? 'حدث' : 'events'}</span>
+            <span className="font-normal">· {isAr ? 'ذاكرة مؤقتة؛ ليست دائمة أو غير قابلة للتعديل' : 'In-memory; not durable or immutable'}</span>
           </div>
 
           <div className="flex items-center gap-2 shrink-0 self-start sm:self-auto">
