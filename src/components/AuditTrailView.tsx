@@ -82,7 +82,7 @@ export const AuditTrailView: React.FC<AuditTrailViewProps> = ({ lang }) => {
               </span>
               <span className="text-slate-300">·</span>
               <span className="text-xs text-slate-500 font-medium">
-                {isAr ? 'سجل غير قابل للتعديل (Prototype Audit Log)' : 'Prototype Audit Log'}
+                {isAr ? 'سجل تدقيق تجريبي (Prototype Audit Log)' : 'Prototype Audit Log'}
               </span>
             </div>
             <h2 className="text-lg font-bold text-slate-900 mt-0.5">
