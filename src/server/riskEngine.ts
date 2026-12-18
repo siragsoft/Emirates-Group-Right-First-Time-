@@ -13,17 +13,15 @@ export interface RiskInferenceInput {
 }
 
 /**
- * In-Memory XGBoost / LightGBM Classifier Simulator
- * Simulates trained gradient-boosted decision tree ensemble outputs,
- * calibrated probability sigmoids, and SHAP (SHapley Additive exPlanations)
- * tree-explainer feature attribution calculations.
+ * Deterministic Heuristic Risk Scoring Simulator
+ * Produces illustrative rule-based risk indicators and SHAP-style explanations.
+ * This is not a trained or calibrated machine-learning model; scores are not
+ * validated probabilities and must not be used as an automated employment decision.
  */
 export function predictRisk(input: RiskInferenceInput): RiskPrediction {
   const shapValues: ShapAttribution[] = [];
 
-  // Base priors from historical baseline training corpus (820 cases)
-  // Base log-odds for Return Risk: ~0.28 (28% prior return rate across company)
-  // Base log-odds for Delay Risk: ~0.35 (35% prior delay rate)
+  // Illustrative starting scores for the demonstration only; not learned from historical data.
   let rawReturnScore = 18; // base risk percentage
   let rawDelayScore = 22; // base risk percentage
 
@@ -72,7 +70,7 @@ export function predictRisk(input: RiskInferenceInput): RiskPrediction {
       value: 'Pending / Unverified',
       impact: +38,
       impactType: 'increases_risk',
-      explanation: '+38% Return Risk: Historical models show 84% of unverified budget requests get returned by Finance.'
+      explanation: '+38% Return Risk: Illustrative rule weight only; validate budget approval requirements with the customer.'
     });
   } else if (input.hasBudgetApproval) {
     rawReturnScore -= 15;
@@ -83,7 +81,7 @@ export function predictRisk(input: RiskInferenceInput): RiskPrediction {
       value: 'Verified by Finance',
       impact: -15,
       impactType: 'decreases_risk',
-      explanation: '-15% Return Risk: Headcount budget code is pre-validated against Corporate Finance database.'
+      explanation: '-15% Return Risk: Headcount budget code is pre-validated against the supplied demonstration input.'
     });
   }
 
@@ -109,7 +107,7 @@ export function predictRisk(input: RiskInferenceInput): RiskPrediction {
         value: '+1 Grade Level',
         impact: -8,
         impactType: 'decreases_risk',
-        explanation: '-8% Risk: Standard single grade step matches standard Emirates career progression pathways.'
+        explanation: '-8% Risk: A single-grade step is treated as a lower-risk pattern in this demonstration rule set.'
       });
     }
   } else if (input.requestType === 'Lateral Transfer') {
@@ -122,7 +120,7 @@ export function predictRisk(input: RiskInferenceInput): RiskPrediction {
         value: `Target G${targetG} vs Current G${currentG}`,
         impact: +45,
         impactType: 'increases_risk',
-        explanation: '+45% Risk: Lateral transfers with grade mismatch are rejected by HR screening within 48 hours.'
+        explanation: '+45% Risk: Grade mismatch is flagged for human review in this demonstration rule set.'
       });
     }
   }
@@ -149,7 +147,7 @@ export function predictRisk(input: RiskInferenceInput): RiskPrediction {
       value: `${justLen} characters`,
       impact: -10,
       impactType: 'decreases_risk',
-      explanation: '-10% Risk: Detailed business justification significantly accelerates Line & HR reviewer buy-in.'
+      explanation: '-10% Risk: A more detailed justification receives a lower illustrative risk score.'
     });
   }
 
@@ -178,7 +176,7 @@ export function predictRisk(input: RiskInferenceInput): RiskPrediction {
       value: 'Zero-Discrepancy Lateral',
       impact: -25,
       impactType: 'decreases_risk',
-      explanation: '-25% Risk: Qualifies for automated fast-track routing directly to HR Operations Finalizer.'
+      explanation: '-25% Risk: May be considered for expedited human review; no automatic approval is performed.'
     });
   }
 
@@ -199,7 +197,7 @@ export function predictRisk(input: RiskInferenceInput): RiskPrediction {
   const autoExpressLaneEligible = isLateralSameDept && compositeRiskScore < 25;
 
   if (autoExpressLaneEligible) {
-    recommendedAction = 'Fast-Track Auto-Routing: Qualifies for Express Lane 1-day turnaround.';
+    recommendedAction = 'Candidate for expedited human review; turnaround is not guaranteed.';
   } else if (riskTier === 'High') {
     if (!input.hasBudgetApproval) {
       recommendedAction = 'Pre-Screening Hold: Secure Finance Headcount clearance before routing to HR Ops.';
@@ -227,7 +225,7 @@ export function predictRisk(input: RiskInferenceInput): RiskPrediction {
     recommendedAction,
     autoExpressLaneEligible,
     predictedCycleDays,
-    confidence: 0.92
+    confidence: 0 // Not calibrated; retained as zero for API compatibility.
   };
 }
 
