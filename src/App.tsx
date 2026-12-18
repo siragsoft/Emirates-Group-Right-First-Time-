@@ -75,7 +75,7 @@ export default function App() {
           <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
           <div>
             <div className="font-bold text-[#BA9653]">
-              {lang === 'ar' ? 'تأكيد نظام طيران الإمارات (RFT)' : 'Emirates RFT System Confirmation'}
+              {lang === 'ar' ? 'تأكيد العرض التجريبي لـ Right First Time' : 'Right First Time Demo Confirmation'}
             </div>
             <div className="text-slate-200 mt-0.5">{toastMessage}</div>
           </div>
@@ -116,9 +116,9 @@ export default function App() {
           <div className="flex items-center gap-3 text-slate-500">
             <span>{t.dubaiHQ}</span>
             <span className="text-slate-300">·</span>
-            <span className="font-mono text-emerald-700 font-semibold flex items-center gap-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 inline-block" />
-              {t.erpOnline}
+            <span className="font-mono text-amber-700 font-semibold flex items-center gap-1">
+              <span className="w-1.5 h-1.5 rounded-full bg-amber-500 inline-block" />
+              {lang === 'ar' ? 'وضع تجريبي · بيانات اصطناعية · لا يوجد ربط ERP مباشر' : 'DEMO MODE · SYNTHETIC DATA · NO LIVE ERP CONNECTION'}
             </span>
           </div>
         </div>
