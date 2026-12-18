@@ -192,8 +192,8 @@ export const InFlightTracker: React.FC<InFlightTrackerProps> = ({
         : 'Human Operator Override: Mitigating operational factors reviewed; risk flags bypassed under VP delegated authority.';
     } else if (actionType === 'Approve') {
       defaultReason = isAr
-        ? 'موافقة نهائية مباشرة: تم تدقيق المنصب والشخص لمزامنة تخطيط الموارد البشرية ERP'
-        : 'Direct Human Approval: Position and person attributes validated for ERP master synchronization.';
+        ? 'تم تسجيل الموافقة البشرية بعد مراجعة الطلب؛ الربط مع الأنظمة الخارجية غير مفعّل في النموذج.'
+        : 'Human approval recorded after reviewing the request; external system integration is not configured.';
     } else if (actionType === 'Return') {
       defaultReason = isAr
         ? 'إرجاع للتعديل: متطلبات الدرجة الوظيفية أو الميزانية تستوجب تصحيح مدير الخط المباشر'
