@@ -45,12 +45,12 @@ export const ShapWaterfall: React.FC<ShapWaterfallProps> = ({
       {/* Top Gauge Summary */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-sm">
         <div className="p-3 rounded-lg border border-slate-200 bg-slate-50/50">
-          <div className="text-xs text-slate-500 font-medium">{isAr ? 'خطر الإرجاع' : 'Return Risk'}</div>
+          <div className="text-xs text-slate-500 font-medium">{isAr ? 'مؤشر الإرجاع' : 'Return-Risk Score'}</div>
           <div className="flex items-baseline gap-2 mt-1">
             <span className="text-2xl font-bold font-mono tabular-nums text-slate-900">
               {returnRisk}%
             </span>
-            <span className="text-[11px] text-slate-500">{isAr ? 'احتمالية الإرجاع للمدير' : 'P(Bounce to Mgr)'}</span>
+            <span className="text-[11px] text-slate-500">{isAr ? 'مؤشر إرشادي من 100' : 'Heuristic score / 100'}</span>
           </div>
           <div className="w-full bg-slate-200 h-1.5 rounded-full mt-2 overflow-hidden">
             <div
@@ -63,12 +63,12 @@ export const ShapWaterfall: React.FC<ShapWaterfallProps> = ({
         </div>
 
         <div className="p-3 rounded-lg border border-slate-200 bg-slate-50/50">
-          <div className="text-xs text-slate-500 font-medium">{isAr ? 'خطر التأخير' : 'Delay Risk'}</div>
+          <div className="text-xs text-slate-500 font-medium">{isAr ? 'مؤشر التأخير' : 'Delay-Risk Score'}</div>
           <div className="flex items-baseline gap-2 mt-1">
             <span className="text-2xl font-bold font-mono tabular-nums text-slate-900">
               {delayRisk}%
             </span>
-            <span className="text-[11px] text-slate-500">{isAr ? 'احتمالية تجاوز SLA' : 'P(SLA Breach)'}</span>
+            <span className="text-[11px] text-slate-500">{isAr ? 'مؤشر إرشادي من 100' : 'Heuristic score / 100'}</span>
           </div>
           <div className="w-full bg-slate-200 h-1.5 rounded-full mt-2 overflow-hidden">
             <div
@@ -115,7 +115,7 @@ export const ShapWaterfall: React.FC<ShapWaterfallProps> = ({
           <Info className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
           <div>
             <span className="font-semibold text-blue-950">
-              {isAr ? 'الإجراء الذكي الموصى به: ' : 'AI Recommended Next Action: '}
+              {isAr ? 'اقتراح للمراجعة: ' : 'Suggested Review Action: '}
             </span>
             <span>{recommendedAction}</span>
           </div>
