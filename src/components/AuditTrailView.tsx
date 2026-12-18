@@ -82,7 +82,7 @@ export const AuditTrailView: React.FC<AuditTrailViewProps> = ({ lang }) => {
               </span>
               <span className="text-slate-300">·</span>
               <span className="text-xs text-slate-500 font-medium">
-                {isAr ? 'سجل غير قابل للتعديل (Immutable Ledger)' : 'Immutable Ledger'}
+                {isAr ? 'سجل غير قابل للتعديل (Prototype Audit Log)' : 'Prototype Audit Log'}
               </span>
             </div>
             <h2 className="text-lg font-bold text-slate-900 mt-0.5">
@@ -90,8 +90,8 @@ export const AuditTrailView: React.FC<AuditTrailViewProps> = ({ lang }) => {
             </h2>
             <p className="text-xs text-slate-500 mt-1 max-w-2xl">
               {isAr
-                ? 'سجل تدقيق زمني مشفر لكل فحص لقواعد ما قبل الإرسال، واستنتاج لتسجيل درجات SHAP، وتجاوز قرارات الحوكمة البشرية.'
-                : 'Cryptographically timestamped audit log of every pre-submission rule check, XGBoost SHAP scoring inference, and Human-in-the-Loop decision override.'}
+                ? 'سجل تجريبي لأحداث التحقق المسبق وتقدير المخاطر وقرارات الإنسان. تُحفظ الأحداث في ذاكرة التطبيق حالياً ولا يثبت هذا النموذج عدم قابليتها للتعديل تشفيرياً.'
+                : 'Prototype audit events for pre-submission checks, illustrative risk scoring, and Human-in-the-Loop decisions. Events are held in application memory and are not cryptographically immutable.'}
             </p>
           </div>
 
@@ -153,7 +153,7 @@ export const AuditTrailView: React.FC<AuditTrailViewProps> = ({ lang }) => {
       <div className="p-6 rounded-xl border border-slate-200 bg-white space-y-4">
         <div className="flex items-center justify-between text-xs text-slate-500 font-medium">
           <span>{isAr ? `عرض ${filteredLogs.length} حدث مسجل` : `Displaying ${filteredLogs.length} recorded events`}</span>
-          <span>{isAr ? 'معيار الأمان: متوافق مع ISO 27001 و GDPR' : 'Security Standard: ISO 27001 / GDPR Compliant'}</span>
+          <span>{isAr ? 'نموذج تجريبي · لا ندّعي شهادة ISO 27001 أو اعتماد GDPR' : 'Prototype only · No ISO 27001 / GDPR certification claim'}</span>
         </div>
 
         <div className="space-y-3">
