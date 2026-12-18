@@ -119,7 +119,7 @@ export function createExpressApp() {
         metadata: {
           returnRisk: risk.returnRisk,
           delayRisk: risk.delayRisk,
-          illustrativeContributions: risk.shapValues.slice(0, 2).map(s => `${s.impact > 0 ? '+' : ''}${s.impact} score points: ${s.displayName}`).join(', ')
+          shapSummary: risk.shapValues.slice(0, 2).map(s => `${s.impact > 0 ? '+' : ''}${s.impact} illustrative score points: ${s.displayName}`).join(', ')
         }
       });
 
