@@ -272,7 +272,7 @@ export function createExpressApp() {
           actor: 'P2P Express Lane Orchestrator',
           actorRole: 'System Rule Engine',
           actionType: 'EXPRESS_LANE_ROUTED',
-          details: 'Zero-discrepancy intra-department lateral transfer routed to Express Lane. Auto-synced to Emirates ERP Core.',
+          details: 'Zero-discrepancy intra-department lateral transfer identified as an Express Lane candidate. Human review and any external integration remain pending.',
           metadata: {
             returnRisk: riskPrediction.returnRisk,
             delayRisk: riskPrediction.delayRisk
@@ -293,6 +293,13 @@ export function createExpressApp() {
       const { id } = req.params;
       const { action, actor, reason } = req.body;
 
+      if (!['Accept', 'Override', 'Approve', 'Return'].includes(action)) {
+        return res.status(400).json({ error: 'Unsupported action. Allowed: Accept, Override, Approve, Return.' });
+      }
+      if (typeof reason !== 'string' || reason.trim().length < 8) {
+        return res.status(400).json({ error: 'A decision rationale of at least 8 characters is required.' });
+      }
+
       const request = inMemoryRequests.find(r => r.id === id);
       if (!request) {
         return res.status(404).json({ error: 'Request not found' });
@@ -301,7 +308,7 @@ export function createExpressApp() {
       request.hitlActionTaken = {
         action,
         actor: actor || 'HR Ops Specialist',
-        reason: reason || 'Review completed per standard operating procedure',
+        reason: reason.trim(),
         timestamp: new Date().toISOString()
       };
       request.lastUpdatedAt = new Date().toISOString();
@@ -314,7 +321,7 @@ export function createExpressApp() {
       } else if (action === 'Approve') {
         auditActionType = 'HR_OPS_APPROVED';
         request.status = 'Approved';
-        request.currentStepOwner = 'ERP Position Synced';
+        request.currentStepOwner = 'Human approval recorded — external integration pending';
       } else if (action === 'Return') {
         auditActionType = 'RETURNED_TO_MANAGER';
         request.status = 'Returned to Manager';
@@ -322,8 +329,8 @@ export function createExpressApp() {
       } else if (action === 'Accept') {
         auditActionType = 'HITL_ACCEPTED_RECOMMENDATION';
         if (request.riskPrediction?.autoExpressLaneEligible) {
-          request.status = 'Express Lane Synced';
-          request.currentStepOwner = 'ERP Core Synced';
+          request.status = 'In HR Ops Review';
+          request.currentStepOwner = 'Express Lane candidate — pending authorized human review';
         }
       }
 
@@ -352,8 +359,14 @@ export function createExpressApp() {
   app.post('/api/requests/bulk-action', (req, res) => {
     try {
       const { ids, action, actor, reason } = req.body;
-      if (!Array.isArray(ids) || ids.length === 0) {
-        return res.status(400).json({ error: 'ids array is required and must not be empty' });
+      if (!Array.isArray(ids) || ids.length === 0 || ids.length > 50) {
+        return res.status(400).json({ error: 'ids must contain between 1 and 50 request identifiers.' });
+      }
+      if (!['Batch Approve', 'Flag for Review'].includes(action)) {
+        return res.status(400).json({ error: 'Unsupported bulk action.' });
+      }
+      if (typeof reason !== 'string' || reason.trim().length < 8) {
+        return res.status(400).json({ error: 'A bulk decision rationale of at least 8 characters is required.' });
       }
 
       const updatedRequests: P2PRequest[] = [];
@@ -365,7 +378,7 @@ export function createExpressApp() {
 
         if (action === 'Batch Approve') {
           reqItem.status = 'Approved';
-          reqItem.currentStepOwner = 'ERP Position Synced';
+          reqItem.currentStepOwner = 'Human approval recorded — external integration pending';
           reqItem.lastUpdatedAt = timestamp;
           reqItem.hitlActionTaken = {
             action: 'Approve',
@@ -381,7 +394,7 @@ export function createExpressApp() {
             actor: actor || 'HR Operations Bulk Gate',
             actorRole: 'HR Operations',
             actionType: 'HR_OPS_APPROVED',
-            details: `Bulk Approved: Request ${reqItem.trackingNumber} fast-tracked for direct ERP synchronization. Rationale: ${reason || 'Low-risk compliance verified.'}`,
+            details: `Bulk Approved: Request ${reqItem.trackingNumber} approved within the demonstration workflow; external integration is not configured. Rationale: ${reason || 'Low-risk compliance verified.'}`,
             metadata: {
               returnRisk: reqItem.riskPrediction?.returnRisk,
               delayRisk: reqItem.riskPrediction?.delayRisk
