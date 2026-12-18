@@ -225,12 +225,12 @@ export const AuditTrailView: React.FC<AuditTrailViewProps> = ({ lang }) => {
                   <div className="pl-6 flex flex-wrap items-center gap-2 pt-1 text-[11px] font-mono">
                     {log.metadata.returnRisk != null && (
                       <span className="px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200">
-                        ReturnRisk: {log.metadata.returnRisk}%
+                        Return-risk score: {log.metadata.returnRisk}/100
                       </span>
                     )}
                     {log.metadata.delayRisk != null && (
                       <span className="px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200">
-                        DelayRisk: {log.metadata.delayRisk}%
+                        Delay-risk score: {log.metadata.delayRisk}/100
                       </span>
                     )}
                     {log.metadata.rulesTriggered && (
