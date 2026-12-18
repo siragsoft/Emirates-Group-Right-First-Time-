@@ -100,6 +100,21 @@ test('API workflow validates, creates, gates human decisions, and records an aud
     const unchangedRequests = await unchangedResponse.json() as Array<{ id: string; status: string }>;
     assert.equal(unchangedRequests.find(item => item.id === created.id)?.status, 'In HR Ops Review');
 
+    const bulkFlagResponse = await fetch(`${baseUrl}/api/requests/bulk-action`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        ids: [created.id],
+        action: 'Flag for Review',
+        actor: 'Integration Test Reviewer',
+        reason: 'Route this synthetic request for manual review.'
+      })
+    });
+    assert.equal(bulkFlagResponse.status, 200);
+    const bulkFlagResult = await bulkFlagResponse.json() as { success: boolean; count: number };
+    assert.equal(bulkFlagResult.success, true);
+    assert.equal(bulkFlagResult.count, 1);
+
     const actionResponse = await fetch(`${baseUrl}/api/requests/${created.id}/action`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -118,6 +133,7 @@ test('API workflow validates, creates, gates human decisions, and records an aud
     assert.equal(auditResponse.status, 200);
     const auditEntries = await auditResponse.json() as Array<{ actionType: string; details: string }>;
     assert.ok(auditEntries.some(entry => entry.actionType === 'REQUEST_SUBMITTED'));
+    assert.ok(auditEntries.some(entry => entry.actionType === 'HITL_OVERRIDE_FLAGGED'));
     assert.ok(auditEntries.some(entry => entry.actionType === 'HR_OPS_APPROVED'));
 
     const integrityResponse = await fetch(`${baseUrl}/api/audit-log/integrity`);
