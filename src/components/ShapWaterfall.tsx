@@ -122,7 +122,7 @@ export const ShapWaterfall: React.FC<ShapWaterfallProps> = ({
         </div>
       )}
 
-      {{/* Illustrative heuristic feature-contribution table */}}
+      {/* Illustrative heuristic feature-contribution table */}
       <div>
         <div className="flex items-center justify-between mb-2">
           <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500">
