@@ -5,7 +5,7 @@ This repository contains a demonstration prototype for Position-to-Person (P2P) 
 
 ## Evidence and limitations
 - The bundled request, position, audit, and process-event records are demonstration data. They are not Emirates Group employee records or verified operational history.
-- The risk engine is a deterministic rules-based simulator. Its percentages, tiers, cycle-time estimates, SHAP-style attributions, and confidence value are illustrative outputs; they are not produced by a model trained or calibrated on Emirates Group data.
+- The risk engine is a deterministic rules-based simulator. Its displayed risk scores, tiers, cycle-time estimates, and feature-contribution explanations are illustrative; they are not trained or calibrated probabilities, actual SHAP values, or validated predictions. The API confidence field is set to zero because no calibrated confidence is available.
 - The audit log is currently held in application memory. It is not a tamper-proof, cryptographically chained, immutable, or durable audit store.
 - Request state and audit entries are held in memory. They can be lost when the process restarts and are not suitable as a production system of record.
 - No live integration with Emirates Group systems, Workday, or an ERP is demonstrated by this repository. Any “sync” or “ERP” wording in sample workflow states is illustrative only.
