@@ -215,6 +215,9 @@ export interface ProcessAnalytics {
 
 export interface AuditLogEntry {
   id: string;
+  sequence?: number;
+  previousHash?: string;
+  entryHash?: string;
   timestamp: string;
   caseId: string;
   trackingNumber: string;
