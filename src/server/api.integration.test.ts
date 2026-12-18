@@ -32,8 +32,7 @@ test('API workflow validates, creates, gates human decisions, and records an aud
     businessJustification: 'Synthetic integration test with sufficient business justification.',
     attachments: [],
     submittedBy: 'Automated API Integration Test',
-    originDepartment: 'HR',
-    targetDepartment: 'HR'
+    originDepartment: 'HR'
   };
 
   try {
